@@ -1,0 +1,976 @@
+\pdfgentounicode=1
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\DisableLigatures[f]{encoding=*,family=*}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Spanning trees and lower bounds for connective constants},pdfauthor={Yitzchak Shmalo}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\newcommand{\pd}{\partial}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\weight}{\operatorname{weight}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2.5em}
+
+\pagestyle{plain}
+\makeatletter
+\def\section{\@startsection{section}{1}\z@{.7\linespacing\@plus\linespacing}{.5\linespacing}{\normalfont\large\bfseries\centering}}
+\makeatother
+\begin{document}
+
+\title{Spanning trees and lower bounds for connective constants}
+\author{Yitzchak Shmalo}
+\thanks{\textit{Email address:} \texttt{yspennstate@gmail.com}}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\subjclass[2020]{05C30, 05C40, 60C05, 60K35, 82B41}
+\keywords{self-avoiding walk, connective constant, transitive graph, multigraph, uniform spanning tree, edge connectivity}
+
+\begin{abstract}
+We prove that every vertex of an infinite, connected, $\Delta$-regular multigraph without loops is the start of at least $(\Delta/2)^n$
+self-avoiding walks of length $n$, if every finite nonempty set of vertices has at least $\Delta$ leaving edges. For even $\Delta$ the two-way infinite path with all multiplicities equal to $\Delta/2$ has $2(\Delta/2)^n$ such walks for $n\ge1$. It follows that every infinite,
+connected, simple, $\Delta$-regular, vertex-transitive graph has connective constant at least $\Delta/2$. For
+$3\le\Delta\le8$ we also prove that every infinite, connected, $\Delta$-regular, vertex-transitive multigraph without loops has
+connective constant at least $\sqrt{\Delta-1}$, with equality only for the two-way infinite path whose edges have multiplicities
+$1$ and $\Delta-1$ in turn. This answers a question of Grimmett and Li for these degrees. The main tool is the path from a
+vertex to the boundary in a random spanning tree. For some of the multigraphs we use an earlier criterion based on branching. For $5\le\Delta\le8$ the second result depends on finite computations in
+exact arithmetic.
+\end{abstract}
+
+\date{24 December 2026}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\leavevmode\phantomsection\label{def:G}Let $G$ be an infinite, connected, locally finite graph, possibly with multiple edges but without loops. We call such a graph a
+\emph{multigraph} when multiple edges are allowed, and \emph{simple} when there are none. A self-avoiding walk visits no vertex twice, and walks that use
+different parallel edges are different. \leavevmode\phantomsection\label{def:cn}If $G$ is vertex-transitive, the number $c_n(G)$ of $n$-step self-avoiding walks from a vertex does not depend on the vertex.
+It is submultiplicative in $n$. \leavevmode\phantomsection\label{def:mu}Hammersley \cite{Ham57} proved in 1957 (see also \cite[Section~1]{GL20}) that the limit
+\[
+\mu(G)=\lim_{n\to\infty}c_n(G)^{1/n}=\inf_{n\ge1}c_n(G)^{1/n}
+\]
+exists. It is called the \emph{connective constant} of $G$. \leavevmode\phantomsection\label{def:Delta}If $G$ is $\Delta$-regular, then $\mu(G)\le\Delta-1$.
+
+Grimmett and Li \cite[Theorem~4.1]{GL15} proved the following. Let $G$ be infinite, connected, vertex-transitive and
+$\Delta$-regular, with $\Delta\ge2$. Then $\mu(G)\ge\sqrt{\Delta-1}$ if $G$ is simple, and also if $G$ has multiple
+edges and $\Delta\le4$. \leavevmode\phantomsection\label{def:bridge}Equality holds for the \emph{bridge graph} $B_\Delta$, the two-way infinite path whose edges
+have multiplicities $1$ and $\Delta-1$ in turn. They asked whether the bound is strict for simple graphs, and whether it holds for graphs with multiple edges when
+$\Delta\ge5$ \cite[Section~4]{GL15}. The second question is also Question~4 of \cite{GL13} and Question~2.2 of \cite{GL19}, a survey by the same authors. The case
+$\Delta=5$ was proved in \cite{Shm26}. \leavevmode\phantomsection\label{def:mumin}In Question~2.3 of \cite{GL19} they asked for the infimum $\mu_{\min}(\Delta)$ of $\mu(G)$ over the simple graphs $G$ in this class, and for its behaviour as $\Delta\to\infty$.
+
+\leavevmode\phantomsection\label{def:boundary}For a set $S$ of vertices let $\pd S$ be the set of edges with exactly one end in $S$. We say that these edges \emph{leave} $S$. Our bound depends on the number
+\[
+\lambda(G)=\min\{|\pd S|:S\text{ a finite nonempty set of vertices of }G\}.
+\]
+If $G$ is $\Delta$-regular, then $\lambda(G)\le\Delta$, because a single vertex has $\Delta$ leaving edges.
+
+\begin{theorem}\label{thm:cut}
+Let $G$ be an infinite, connected, $\Delta$-regular multigraph without loops, and suppose that $\lambda(G)=\Delta$. Then every
+vertex of $G$ is the start of at least $(\Delta/2)^n$ self-avoiding walks with $n$ steps, for every $n\ge0$.
+\end{theorem}
+
+Here $G$ need not be transitive. For comparison, the $\Delta$-regular tree has $\Delta(\Delta-1)^{n-1}$ such walks for $n\ge1$, and this is the largest possible number.
+If $\Delta=2k$ and $G$ is the two-way infinite path in which every edge has multiplicity $k$, then $\lambda(G)=\Delta$, and the number of $n$-step self-avoiding walks from a vertex is
+$2k^n=2(\Delta/2)^n$ for $n\ge1$. So the growth rate in Theorem~\ref{thm:cut} cannot be improved when $\Delta$ is even.
+
+If $G$ is infinite, connected, vertex-transitive and simple, then $\lambda(G)=\Delta$. Grimmett and Li use this in the proof of \cite[Theorem~4.1]{GL15}, with a reference to Babai and Watkins \cite[Lemma~3.3]{BW80}. The argument with a smallest set goes back to Watkins and Mader. A proof is given in \cite[Lemma~6.1]{Pei26}, and we recall it
+in Section~\ref{sec:tree}. Mader \cite{Mad71} proved the corresponding statement for finite graphs.
+
+\begin{corollary}\label{cor:simple}
+Let $G$ be an infinite, connected, simple, $\Delta$-regular, vertex-transitive graph. Then $c_n(G)\ge(\Delta/2)^n$ for every $n\ge0$, and
+$\mu(G)\ge\Delta/2$.
+\end{corollary}
+
+Since $(\Delta/2)^2-(\Delta-1)=(\Delta/2-1)^2$, the bound $\Delta/2$ is greater than $\sqrt{\Delta-1}$ when $\Delta\ge3$, so the inequality of Grimmett and Li is strict for simple graphs of degree at least three. For the infimum in Question~2.3 of \cite{GL19} the corollary gives
+$\frac12\Delta\le\mu_{\min}(\Delta)\le\Delta-1$. For $\Delta=3$ the infimum is the golden mean \cite{Shm26b}, which is greater than $\frac32$.
+
+A lower bound of order $\Delta$ was already known for many of these graphs. \leavevmode\phantomsection\label{def:Zd}For the lattice $\mathbb Z^d$, where $\Delta=2d$, the bound $\mu(\mathbb Z^d)\ge d$ is elementary, because every walk that takes only steps in positive coordinate directions is self-avoiding \cite[Section~1]{Sla95}, and Hara, Slade and Sokal \cite{HSS93} proved better bounds.
+
+Other results come from percolation. \leavevmode\phantomsection\label{def:pc}Let $p_c$ be the critical probability of bond percolation on $G$. If $p<1/\mu(G)$, the expected number of open $n$-step self-avoiding walks from a vertex tends to $0$, so $p_c\ge1/\mu(G)$. Easo
+and Hutchcroft \cite[Conjecture~7.3]{EH23} conjectured that $p_c\le C/\Delta$ for a universal constant $C$ when $G$ is simple, transitive and not one-dimensional. Hartarsky, Severo and Teixeira \cite[Theorem~1.7]{HST26} proved this for all transitive graphs of superlinear growth. It follows that $\mu(G)\ge\Delta/C$ for the simple graphs of this kind, with an unspecified universal constant $C$.
+
+Asymptotically stronger bounds hold in some cases. \leavevmode\phantomsection\label{def:Gk}Let $G_k$ be simple transitive graphs of superlinear growth whose degrees $\Delta_k$ tend to infinity, and suppose that $\inf\{|\pd S|:|S|\ge\Delta_k\}/\Delta_k\to\infty$, where $S$ runs over the finite sets of vertices of $G_k$. Then $\Delta_kp_c(G_k)\to1$ by a theorem of Demin \cite[Theorem~1.1]{Dem26}, so $\mu(G_k)$ is asymptotic to $\Delta_k$. For the graphs in which the vertices of a fixed transitive graph of superlinear polynomial growth are joined up to distance $k$, the statement on $p_c$ is due to Spanos and Tointon \cite[Theorem~1.1]{ST24}. Corollary~\ref{cor:simple} adds the explicit constant $\frac12$, and it includes the graphs of linear growth, for which $p_c=1$. Theorem~\ref{thm:cut} also applies to multigraphs and does not assume transitivity.
+
+For graphs with multiple edges $\lambda(G)$ can be smaller than $\Delta$. In $B_\Delta$ two vertices joined by $\Delta-1$ edges have only two leaving edges.
+
+\begin{theorem}\label{thm:main}
+Let $3\le\Delta\le8$, and let $G$ be an infinite, connected, $\Delta$-regular, vertex-transitive multigraph without loops. Then
+$\mu(G)\ge\sqrt{\Delta-1}$, with equality only if $G$ is the bridge graph $B_\Delta$.
+\end{theorem}
+
+For $\Delta\ge9$ Theorem~\ref{thm:cut} proves the bound when $\lambda(G)=\Delta$. The case $\lambda(G)<\Delta$ is open in general. In some of these graphs
+the vertices are grouped in pairs, the two vertices of a pair are joined by $r=\Delta-2$ parallel edges, and two edges leave the pair at each of its vertices. The criterion of \cite{Shm26}, which we use for the other graphs with $\lambda(G)<\Delta\le8$, fails for these when $\Delta\ge6$ \cite[Section~6]{Shm26}. If the $r$ parallel edges in each pair are replaced by one edge, the result is a cubic graph with a perfect matching $M$, and a self-avoiding walk $w$ with $m(w)$ steps in $M$ stands for $r^{m(w)}$ walks on $G$. The next theorem is the main step for $5\le\Delta\le8$.
+
+\begin{theorem}\label{thm:cubic}
+\leavevmode\phantomsection\label{def:cubic}Let $X$ be an infinite, connected, simple cubic graph with a perfect matching $M$. Suppose that a group of automorphisms of $X$
+preserves $M$ and is transitive on the vertices. Let $r\in\{3,4,5,6\}$, and put
+\[
+\theta_3=\theta_4=\Bigl(\frac{10}9\Bigr)^{1/4},\qquad \theta_5=\Bigl(\frac{50}{47}\Bigr)^{1/4},\qquad
+\theta_6=\Bigl(\frac{1000}{999}\Bigr)^{1/3}.
+\]
+Then, for every vertex $v_0$ and every $N\ge1$,
+\[
+\sum_wr^{m(w)}\ \ge\ \bigl(\theta_r\sqrt{r+1}\,\bigr)^N,
+\]
+where the sum is over the $N$-step self-avoiding walks $w$ on $X$ from $v_0$, and $m(w)$ is the number of steps of $w$ in $M$.
+\end{theorem}
+
+For larger $r$ we have two weaker results. The first needs a second matching. \leavevmode\phantomsection\label{def:pair}We call the two ends of an edge of $M$ a \emph{pair}.
+
+\begin{theorem}\label{thm:matching}
+Let $X$ be an infinite, connected, simple cubic graph with a perfect matching $M$, and suppose that $|\pd S|\ge4$ for every finite nonempty union $S$ of pairs. \leavevmode\phantomsection\label{def:Mtwo}Suppose that the
+edges outside $M$ contain a perfect matching $M_2$ of $X$ such that $M\cup M_2$ has no finite component. Let $r\ge2$ be a real number, let $v_0$ be a vertex and let
+$n\ge1$. Then
+\begin{equation}\label{eq:matching}
+\sum_w\frac{r^{m(w)}}{(r+1)^{|w|/2}}\ \ge\ \frac1{\sqrt{r+1}},
+\end{equation}
+where the sum is over the self-avoiding walks $w$ from $v_0$ that contain exactly $n$ edges outside $M$ and end with such an edge, and $|w|$ is the number of steps of $w$.
+
+If a group of automorphisms of $X$ preserves $M$ and is transitive on the vertices, then the condition on $|\pd S|$ holds, and $\sum_wr^{m(w)}\ge(r+1)^{N/2}$ for every $N\ge1$, where the sum is over the $N$-step self-avoiding walks from $v_0$.
+\end{theorem}
+
+\begin{proposition}\label{prop:weak}
+Let $X$ and $M$ be as in Theorem~\textup{\ref{thm:cubic}}, and let $r\ge1$ be a real number. Then
+$\sum_wr^{m(w)}\ge r^{N/2}$ for every $N\ge1$, where the sum is over the $N$-step self-avoiding walks from a vertex.
+\end{proposition}
+
+So if $G$ is a graph of degree $\Delta=r+2$ made of pairs as above, then $\mu(G)\ge\sqrt{\Delta-2}$ for every $\Delta$, and $\mu(G)\ge\sqrt{\Delta-1}$ whenever the matching $M_2$ exists. (If two edges that leave the pairs are parallel, the cubic graph is not simple. Then $\mu(G)=\sqrt{2(\Delta-2)}$ by Section~\ref{sec:atoms}.) Section~\ref{sec:examples} gives examples of graphs with and without such a matching.
+
+\subsection*{The method}
+Let $H$ be an infinite, connected, locally finite multigraph without loops, and let $v$ be a vertex. Identify all vertices at distance more than $R$ from $v$ to one vertex $z$, and let $T$ be a random spanning tree of the finite graph obtained. The path in $T$ from $v$ to $z$ has more than $R$ edges, so for $n\le R$ its first $n$ edges form a self-avoiding walk on $H$. Hence
+\begin{equation}\label{eq:intro}
+1\ \le\ \sum_\gamma\PP(\gamma\subseteq T),
+\end{equation}
+where the sum is over the $n$-step self-avoiding walks $\gamma$ on $H$ from $v$. If each term is small, there must be many walks. This inequality was used in \cite[Lemma~2]{Shm26b} for cubic graphs, together
+with a determinant formula for its terms, which goes back to Burton and Pemantle \cite{BP93}.
+For uniform spanning trees and the lattice $\mathbb Z^d$ the method is essentially that of Hara, Slade and Sokal \cite[Section~2]{HSS93}. They write the two-point function of simple random walk as a sum over the loop erasures of its paths, bound the contribution of the erased loops, and obtain lower bounds for $\mu(\mathbb Z^d)$. By Wilson's algorithm \cite[Chapter~4]{LP16}, the loop erasure of a random walk has the law of a path in a uniform spanning tree. If $G$ is transitive on vertices and on edges, then in the limit the uniform tree contains each edge with probability $2/\Delta$ \cite[Proposition~10.10]{LP16}, and \eqref{eq:intro} for the uniform tree gives $\mu(G)\ge\Delta/2$.
+
+For other graphs the edge probabilities of the uniform tree can be different. For Theorem~\ref{thm:cut} we use weighted trees, and choose the weights so that every edge away from $z$ belongs to $T$ with a probability as close to $2/\Delta$ as we like. This is possible by Edmonds' description of the spanning tree polytope \cite{Edm71} exactly because every finite set has at least $\Delta$ leaving edges. The edges of a weighted tree are negatively correlated, so in the limit each term in \eqref{eq:intro} is at most $(2/\Delta)^n$. Random spanning trees with prescribed edge probabilities are a standard tool for the travelling salesman problem \cite{AGMOS17}, and Karlin, Klein, Oveis Gharan and Zhang \cite{KKOZ22} use them for $k$-edge-connected multigraphs, with the edge probabilities $2x_e/k$, where $x$ is a solution of the linear relaxation. The probabilities $2/\Delta$ are of this form.
+
+For Theorem~\ref{thm:cubic} the walks have different weights, and it is not enough to know the probabilities of single edges. We take $H$ to be the $4$-regular graph obtained from $X$ by contracting the edges of $M$, and let $T$ be uniform. The probability that $T$ contains a walk is then at most a product of factors, one for each two consecutive edges.
+H\"older's inequality compares these products with the weights $r^{m(w)}$ and leaves a $2\times2$ matrix whose largest eigenvalue has to be less than one. The matrix depends on three real parameters. We check the inequality on the whole parameter region in rational arithmetic.
+
+Section~\ref{sec:tree} proves Theorem~\ref{thm:cut} in a more general form with weights on the edges. Section~\ref{sec:atoms} deduces Theorem~\ref{thm:main} from Theorem~\ref{thm:cubic} and the results of \cite{Shm26}. Section~\ref{sec:weights} contains the proofs of Theorem~\ref{thm:matching} and Proposition~\ref{prop:weak}. Theorem~\ref{thm:cubic} is proved in Sections~\ref{sec:wired} to~\ref{sec:six}. Section~\ref{sec:examples} gives examples, and Section~\ref{sec:open} open problems. A table of notation is at the end of the paper.
+
+\section{The path in a random spanning tree}\label{sec:tree}
+
+\leavevmode\phantomsection\label{def:wired}Let $H$ be an infinite, connected, locally finite multigraph without loops, let $v$ be a vertex and let $R\ge1$. Let $B$ be the set of vertices at distance at most $R$ from $v$. The \emph{wired graph} $H_R$ is obtained from $H$ by identifying all vertices outside $B$ to one vertex $z$ and removing the loops at $z$. It is finite and connected. Its edges are the edges of $H$ with at least one end in $B$.
+
+\begin{lemma}\label{lem:path}
+\leavevmode\phantomsection\label{def:path}Let $T$ be a random spanning tree of $H_R$ with any distribution, and let $1\le n\le R$. Then
+\[
+\sum_\gamma\PP(\gamma\subseteq T)\ge1,
+\]
+where the sum is over the $n$-step self-avoiding walks $\gamma$ on $H$ from $v$, and $\gamma\subseteq T$ means that $T$ contains all edges of $\gamma$.
+\end{lemma}
+
+\begin{proof}
+A path from $v$ to $z$ in $H_R$ has at least $R+1$ edges. So the first $n$ edges of the path from $v$ to $z$ in $T$ do not meet $z$, and they form one of the walks $\gamma$ in the sum.
+\end{proof}
+
+For weighted spanning trees with invariant weights on cubic graphs this inequality is in \cite[Lemma~2]{Shm26b}. For the uniform spanning tree it is close to the loop-erasure identity in \cite[Section~2, (2.17)]{HSS93} for $\mathbb Z^d$. Below we use it also for trees that are not uniform.
+
+We need two facts about random spanning trees. \leavevmode\phantomsection\label{def:Q}Let $Q$ be a finite, connected multigraph without loops, and give each edge $e$ a weight $\omega(e)>0$. The \emph{weighted spanning tree} $T$ of $Q$ is the random spanning tree with $\PP(T=\tau)$ proportional to $\prod_{e\in\tau}\omega(e)$. If all weights are $1$, it is the \emph{uniform} spanning tree.
+\leavevmode\phantomsection\label{def:bL}Fix a vertex $z$ of $Q$ and choose an orientation of each edge. For an edge $e$ from $x$ to $y$ let $b_e=\delta_x-\delta_y$, regarded as a function on the vertices other than $z$, so that $\delta_z$ is replaced by $0$. Let $L$ be the operator $\sum_e\omega(e)\,b_e\ip{b_e}\cdot$. It is positive definite because $Q$ is connected. Put
+\begin{equation}\label{eq:K}
+K(e,f)=\sqrt{\omega(e)\omega(f)}\,\ip{b_e}{L^{-1}b_f}.
+\end{equation}
+
+\begin{lemma}\label{lem:det}
+Let $T$ be the weighted spanning tree of $Q$. For different edges $e_1,\dots,e_n$ of $Q$,
+\[
+\PP(e_1,\dots,e_n\in T)=\det\bigl[K(e_i,e_j)\bigr]_{i,j=1}^n\ \le\ \prod_{i=1}^n\PP(e_i\in T).
+\]
+The matrix $K$ is symmetric and positive semidefinite, $K^2=K$, and $K(e,e)=\PP(e\in T)$.
+\end{lemma}
+
+\begin{proof}
+The equality is the transfer current theorem of Burton and Pemantle \cite{BP93}. In the generality used here it is proved in \cite[Section~4.2]{LP16}. There the entry of the matrix is the current through $f$ when a unit current flows between the ends of $e$. This is $\omega(f)\ip{b_f}{L^{-1}b_e}$, which gives the same determinant as \eqref{eq:K}. \leavevmode\phantomsection\label{def:U}Let $U$ be the matrix with columns $\sqrt{\omega(e)}\,b_e$. Then $UU^{\mathsf T}=L$ and $K=U^{\mathsf T}L^{-1}U$. So $K$ is symmetric and positive semidefinite, and $K^2=K$. The inequality is Hadamard's inequality for positive semidefinite matrices.
+\end{proof}
+
+\leavevmode\phantomsection\label{def:poly}The \emph{spanning tree polytope} of $Q$ is the convex hull of the indicator vectors of the spanning trees of $Q$. For a set $S$ of vertices let $E(S)$ be the set of edges with both ends in $S$. For a function $p$ on the edges and a set $F$ of edges write $p(F)=\sum_{e\in F}p(e)$. By a theorem of Edmonds \cite{Edm71} (see \cite[Exercise~4.20]{LP16}), the polytope consists of the functions $p$ with
+\begin{equation}\label{eq:edmonds}
+p\ge0,\qquad p(E(Q))=|V(Q)|-1,\qquad p(E(S))\le|S|-1\ \text{ for every nonempty }S\subseteq V(Q).
+\end{equation}
+
+\begin{lemma}\label{lem:marginals}
+Let $p$ belong to the relative interior of the spanning tree polytope of $Q$. Then there are weights $\omega(e)>0$ for which the weighted spanning tree $T$ satisfies $\PP(e\in T)=p(e)$ for every edge $e$.
+\end{lemma}
+
+For graphs without cut vertices this is \cite[Exercise~4.21]{LP16}, and \cite{AGMOS17} gives an algorithm that finds the weights approximately. We include a short proof.
+
+\begin{proof}
+\leavevmode\phantomsection\label{def:xi}For a real function $\xi$ on the edges put
+\[
+f(\xi)=\log\sum_\tau e^{\xi(\tau)}-\sum_ep(e)\xi(e),
+\]
+where $\tau$ runs over the spanning trees and $\xi(\tau)=\sum_{e\in\tau}\xi(e)$. The set $U_0$ of all $\xi$ for which $\xi(\tau)$ does not depend on $\tau$ is a linear space, and $f(\xi'+\xi)=f(\xi')$ for $\xi\in U_0$, because $p$ is a convex combination of indicator vectors of trees. Let $U_1$ be the orthogonal complement of $U_0$. If $\xi\in U_1$ is not $0$, then $\max_\tau\xi(\tau)>\sum_ep(e)\xi(e)$, because $p$ is in the relative interior and the linear function given by $\xi$ is not constant on the polytope. By compactness there is $\varepsilon>0$ with
+\[
+f(\xi)\ \ge\ \max_\tau\xi(\tau)-\sum_ep(e)\xi(e)\ \ge\ \varepsilon|\xi|\qquad(\xi\in U_1).
+\]
+So $f$ attains its minimum at some $\xi$. The partial derivative of $f$ in the coordinate $e$ is $\PP(e\in T)-p(e)$, where $T$ is the weighted spanning tree with weights $\omega(e)=e^{\xi(e)}$. It vanishes at the minimum.
+\end{proof}
+
+\begin{proposition}\label{prop:weights}
+\leavevmode\phantomsection\label{def:pfun}Let $H$ be an infinite, connected, locally finite multigraph without loops, and let $p$ be a nonnegative function on its edges. Suppose that the edges at each vertex $x$ satisfy $p(\pd\{x\})=2$, and that
+$p(\pd S)\ge2$ for every finite nonempty set $S$ of vertices. Then, for every vertex $v$ and every $n\ge1$,
+\[
+\sum_{\gamma=(e_1,\dots,e_n)}\ \prod_{i=1}^np(e_i)\ \ge\ 1,
+\]
+where the sum is over the $n$-step self-avoiding walks on $H$ from $v$, given by their edges.
+\end{proposition}
+
+\begin{proof}
+Let $R\ge n$, and let $B$, $z$ and $H_R$ be as above. \leavevmode\phantomsection\label{def:qe}Put $q(e)=p(e)$ if both ends of $e$ lie in $B$, and $q(e)=\frac12p(e)$ if $e$ ends at $z$. We show that $q$ satisfies \eqref{eq:edmonds} for $Q=H_R$.
+
+Each edge $e$ of $H_R$ gives $\frac12p(e)$ to each of its ends in $B$, and it gives $q(e)$ in total. Each vertex of $B$ receives $1$. So the sum of $q$ over all edges is $|B|=|V(H_R)|-1$. If $S\subseteq B$ is nonempty, then
+\[
+q(E(S))=\tfrac12\bigl(2|S|-p(\pd S)\bigr)\le|S|-1.
+\]
+\leavevmode\phantomsection\label{def:Sprime}If $S$ contains $z$, let $S'=B\setminus S$. The vertices of $S'$ receive $|S'|$ in total, and only from edges with an end in $S'$. So these edges have $q$-sum at least $|S'|$, and
+$q(E(S))\le|B|-|S'|=|S|-1$. This proves \eqref{eq:edmonds}.
+
+\leavevmode\phantomsection\label{def:qbar}Let $\bar q$ be the average of the indicator vectors of all spanning trees of $H_R$. It is in the relative interior of the polytope. So is $q_\eta=(1-\eta)q+\eta\bar q$ for $0<\eta<1$. Choose weights for $q_\eta$ by Lemma~\ref{lem:marginals}, and let $T$ be the weighted spanning tree. Lemmas~\ref{lem:path} and~\ref{lem:det} give
+\[
+1\ \le\ \sum_\gamma\PP(\gamma\subseteq T)\ \le\ \sum_{\gamma=(e_1,\dots,e_n)}\ \prod_{i=1}^nq_\eta(e_i).
+\]
+The sum is finite. Let $\eta\to0$. The edges of an $n$-step walk from $v$ have both ends in $B$, since $n\le R$, so $q(e_i)=p(e_i)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cut}]
+Let $p(e)=2/\Delta$ for every edge $e$. Then $p(\pd\{x\})=2$ for every vertex $x$, and $p(\pd S)=2|\pd S|/\Delta\ge2$ for every finite nonempty $S$. By Proposition~\ref{prop:weights}, the number of $n$-step self-avoiding walks from $v$, multiplied by $(2/\Delta)^n$, is at least $1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:simple}]
+By Theorem~\ref{thm:cut} it is enough to show $\lambda(G)=\Delta$. Suppose $\lambda(G)<\Delta$. Let $A$ be a smallest finite set with $|\pd A|=\lambda(G)$. By \cite[Lemma~3.1]{Shm26} there is $h\ge1$ such that each vertex of $A$ has exactly $h$ edges leaving $A$, and $|A|h=\lambda(G)<\Delta$. So each vertex of $A$ is joined to $\Delta-h$ others in $A$. Since $G$ is simple, $|A|\ge\Delta-h+1$, and
+\[
+|A|h\ \ge\ (\Delta-h+1)h\ =\ \Delta+(h-1)(\Delta-h)\ \ge\ \Delta,
+\]
+a contradiction.
+\end{proof}
+
+\section{Graphs with fewer leaving edges}\label{sec:atoms}
+
+\leavevmode\phantomsection\label{def:tatoms}In this section $G$ is an infinite, connected, $\Delta$-regular, vertex-transitive multigraph without loops, and $t=(\Delta-1)^{-1/2}$. We prove Theorem~\ref{thm:main}, assuming Theorem~\ref{thm:cubic}.
+
+\subsection{Atoms}
+\leavevmode\phantomsection\label{def:atom}Suppose $\lambda(G)<\Delta$. An \emph{atom} of $G$ is a finite set $A$ of vertices with $|\pd A|=\lambda(G)$ and with the least number $a$ of vertices. By \cite[Lemma~3.1]{Shm26}, $a\ge2$, the atoms partition the vertices, and there is $h\ge1$ such that each vertex is an end of exactly $h$ edges leaving its atom. (For finite multigraphs the disjointness of the atoms is \cite[Lemma~3.1]{TMC14}.) The edges with both ends in $A$ form a connected $(\Delta-h)$-regular graph $G[A]$, and
+\begin{equation}\label{eq:atomcut}
+\lambda(G)=ah<\Delta,\qquad |\pd S|>ah\quad\text{for every nonempty proper subset }S\text{ of }A.
+\end{equation}
+We call $(a,h)$ the \emph{type} of the atoms. The number $a(\Delta-h)$ is even, since it is the sum of the degrees in $G[A]$. This leaves the types in Table~\ref{tab:types}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cll}
+\toprule
+$\Delta$ & possible types & excluded because $a(\Delta-h)$ is odd\\
+\midrule
+$3$ & $(2,1)$ & \\
+$4$ & $(2,1)$ & $(3,1)$\\
+$5$ & $(2,1)$, $(2,2)$, $(3,1)$, $(4,1)$ & \\
+$6$ & $(2,1)$, $(2,2)$, $(4,1)$ & $(3,1)$, $(5,1)$\\
+$7$ & $(2,1)$, $(2,2)$, $(2,3)$, $(3,1)$, $(4,1)$, $(5,1)$, $(6,1)$ & $(3,2)$\\
+$8$ & $(2,1)$, $(2,2)$, $(2,3)$, $(3,2)$, $(4,1)$, $(6,1)$ & $(3,1)$, $(5,1)$, $(7,1)$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The types $(a,h)$ with $a\ge2$, $h\ge1$ and $ah<\Delta$.}\label{tab:types}
+\end{table}
+
+We use the following criterion. \leavevmode\phantomsection\label{def:exit}For $u,v\in A$ let $P_{uv}$ be the sum of $t^k$ over the self-avoiding walks from $u$ to $v$ in $G[A]$, where $k$ is the number of steps. A walk that enters $A$ at $u$ can leave
+it by $h-1$ further edges at $u$, each of weight $t$, and by $h$ edges at each $v\ne u$, each of weight $tP_{uv}$. We call these $ah-1$ numbers the \emph{exit weights} for $u$. Let
+$W(b)$ be the least sum of $b+1$ exit weights, over all choices of the edges and of $u$. Let $\psi$ be the largest
+convex function on $[0,ah-2]$ that is at most $\log W$ at the integers.
+
+We also need a fact about submultiplicative sequences.
+
+\begin{lemma}\label{lem:growth}
+\leavevmode\phantomsection\label{def:growth}Let $(z_N)_{N\ge1}$ be positive numbers with $z_{N+N'}\le z_Nz_{N'}$. Let $\kappa\ge1$ be an integer, let $C>0$ and $\ell\ge1$, and suppose that
+\begin{equation}\label{eq:growth}
+\sum_{N=n}^{\kappa n}z_N\ \ge\ C\ell^n
+\end{equation}
+for infinitely many $n$. Then $z_N\ge\ell^{N/\kappa}$ for every $N\ge1$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{def:zeta}Let $\zeta=\lim z_N^{1/N}=\inf z_N^{1/N}$. If $\zeta<1$, the left side of \eqref{eq:growth} tends to $0$ as $n\to\infty$, and the right side does not. So $\zeta\ge1$. For each $\varepsilon>0$ there is $C_\varepsilon$ with $z_N\le C_\varepsilon(\zeta+\varepsilon)^N$ for all $N$. The left side of \eqref{eq:growth} is therefore at most $\kappa nC_\varepsilon(\zeta+\varepsilon)^{\kappa n}$, and $(\zeta+\varepsilon)^\kappa\ge\ell$. Hence $\zeta\ge\ell^{1/\kappa}$, and $z_N\ge\zeta^N$.
+\end{proof}
+
+\begin{lemma}\label{lem:criterion}
+Suppose that $\lambda(G)<\Delta$ and that the atoms have type $(a,h)$ with $ah>2$. Suppose also that $\psi\bigl(\frac{ah-2}2\bigr)\ge0$. Then
+\[
+\mu(G)\ \ge\ \sqrt{\Delta-1}\,\exp\Bigl(\frac1a\,\psi\Bigl(\frac{ah-2}2\Bigr)\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+The inequality $\mu(G)\ge\sqrt{\Delta-1}$ is \cite[Lemma~4.1]{Shm26}. Its proof gives more. \leavevmode\phantomsection\label{def:psizero}Let $\psi_0=\psi((ah-2)/2)$, and let $Z_{2n}$ be the sum of $t^{|w|}$ over certain self-avoiding walks $w$ on $G$ from a fixed vertex that cross exactly $2n$ edges between atoms, end with such an edge and visit $2n+1$ different atoms. The proof of \cite[Lemma~4.1]{Shm26} shows that
+\[
+Z_{2n}\ \ge\ C\exp\bigl((2n-1)\psi_0\bigr)
+\]
+for some $C>0$ that does not depend on $n$. Such a walk makes at most $a-1$ steps inside each of the first $2n$ atoms, so it has between $2n$ and $2na$ steps. Hence
+\[
+\sum_{N=2n}^{2na}c_N(G)t^N\ \ge\ Z_{2n}\ \ge\ C e^{-\psi_0}\,e^{2n\psi_0}.
+\]
+The sequence $c_N(G)t^N$ is submultiplicative. By Lemma~\ref{lem:growth} with $\kappa=a$ and $\ell=e^{\psi_0}$, it is at least $e^{N\psi_0/a}$.
+\end{proof}
+
+\subsection{Atoms with one leaving edge at each vertex}
+For the types $(a,1)$ with $a\ge3$ there are $a-1$ exit weights for each vertex $u$ of $A$, namely the numbers $tP_{uv}$ with $v\ne u$.
+
+\begin{lemma}\label{lem:exit}
+Let $5\le\Delta\le8$, and let the atoms have type $(a,1)$ with $a\ge3$. Then $tP_{uv}\ge1$ for all $u\ne v$ in $A$.
+\end{lemma}
+
+\begin{proof}
+For $a=3$ each two vertices of $A$ are joined by $k=(\Delta-1)/2$ edges, so
+\[
+tP_{uv}=kt^2+k^2t^3=\frac12+\frac{\sqrt{\Delta-1}}4\ \ge\ 1.
+\]
+The other types are $(4,1)$ for $\Delta=5,6,7,8$, $(5,1)$ for $\Delta=7$, and $(6,1)$ for $\Delta=7,8$. For these we use a computer. \leavevmode\phantomsection\label{def:muv}Let $m_{uv}$ be the number of edges between $u$ and $v$. Then $(m_{uv})$ is a symmetric matrix of nonnegative integers with zero diagonal and row sums $\Delta-1$, and \eqref{eq:atomcut} says that
+\begin{equation}\label{eq:mcut}
+|S|+\sum_{u\in S,\,v\in A\setminus S}m_{uv}\ >\ a\qquad\text{for every nonempty proper subset }S\text{ of }A.
+\end{equation}
+\leavevmode\phantomsection\label{def:xy}The program \texttt{check\_atoms.py} lists at least one matrix from each class of such matrices under the permutations of the vertices that fix $u$. For each of them and each $v\ne u$ it computes rational numbers $x,y\ge0$ with $tP_{uv}=x+y\sqrt{\Delta-1}$, and decides whether this is at least $1$ by comparing $y^2(\Delta-1)$ with $(1-x)^2$ when $x<1$. All arithmetic is with integers and fractions. In every case the number is at least $1$. A second program, \texttt{second\_atoms.py}, which was written separately, repeats this with another enumeration and integer arithmetic, with the same result. Table~\ref{tab:atoms} gives the least values.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccccc}
+\toprule
+$\Delta$ & $(3,1)$ & $(4,1)$ & $(5,1)$ & $(6,1)$\\
+\midrule
+$5$ & $1$ & $1$ & & \\
+$6$ & & $1.0188$ & & \\
+$7$ & $1.1123$ & $1.0249$ & $1.0012$ & $1.1748$\\
+$8$ & & $1.0263$ & & $1.2278$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The least value of $tP_{uv}$ over all matrices that satisfy \eqref{eq:mcut} and all $u\ne v$, rounded down to four decimals.}\label{tab:atoms}
+\end{table}
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+If $\lambda(G)=\Delta$, Theorem~\ref{thm:cut} gives $\mu(G)\ge\Delta/2>\sqrt{\Delta-1}$. Suppose $\lambda(G)<\Delta$. We go through the types in Table~\ref{tab:types}.
+
+\emph{Type $(2,1)$.} An atom is a pair of vertices joined by $\Delta-1$ edges, and one edge leaves it at each vertex. So $G=B_\Delta$. A self-avoiding walk on $B_\Delta$ never turns back, so $c_{2k}(B_\Delta)=2(\Delta-1)^k$ and $\mu(B_\Delta)=\sqrt{\Delta-1}$.
+
+\emph{Types $(a,1)$ with $a\ge3$.} By Lemma~\ref{lem:exit}, $W(b)\ge b+1$ for $0\le b\le a-2$. The function $\log(b+1)$ is concave, so $\log W(b)\ge\frac b{a-2}\log(a-1)$. Hence $\psi\bigl(\frac{a-2}2\bigr)\ge\frac12\log(a-1)>0$, and Lemma~\ref{lem:criterion} gives $\mu(G)>\sqrt{\Delta-1}$.
+
+\emph{Types $(2,3)$ and $(3,2)$.} Here $ah=6$, and there are five exit weights. The number $\psi(2)$ is the least of $\log W(2)$ and the values at $2$ of the lines through two points $(i,\log W(i))$ and $(j,\log W(j))$ with $i<2<j$. So $\psi(2)>0$ if and only if the five numbers
+\begin{equation}\label{eq:five}
+W(2),\qquad W(0)W(4),\qquad W(1)W(3),\qquad W(0)W(3)^2,\qquad W(1)^2W(4)
+\end{equation}
+are all greater than $1$. For the type $(2,3)$ the atom is a pair joined by $\Delta-3$ edges, and the exit weights are $t$ twice and $(\Delta-3)t^2$ three times. For the type $(3,2)$, which occurs only for $\Delta=8$, each two of the three vertices are joined by three edges, and the exit weights are $t$ once and $3t^2+9t^3$ four times. Table~\ref{tab:five} gives the five numbers. The least is always $W(0)W(4)$, and
+\[
+W(0)W(4)=\frac13+\frac2{\sqrt6},\qquad \frac27+\frac{15}{7\sqrt7},\qquad \frac{43}{49}+\frac{12}{7\sqrt7}
+\]
+in the three cases. So $\mu(G)>\sqrt{\Delta-1}$ by Lemma~\ref{lem:criterion}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccccccc}
+\toprule
+$\Delta$ & type & $W(2)$ & $W(0)W(4)$ & $W(1)W(3)$ & $W(0)W(3)^2$ & $W(1)^2W(4)$\\
+\midrule
+$7$ & $(2,3)$ & $1.48$ & $1.14$ & $1.75$ & $1.88$ & $1.87$\\
+$8$ & $(2,3)$ & $1.47$ & $1.09$ & $1.65$ & $1.80$ & $1.65$\\
+$8$ & $(3,2)$ & $2.20$ & $1.52$ & $4.03$ & $3.68$ & $6.74$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The numbers \eqref{eq:five}, rounded down to two decimals.}\label{tab:five}
+\end{table}
+
+\emph{Type $(2,2)$.} Then $\Delta\ge5$. An atom is a pair of vertices joined by $r=\Delta-2$ edges, and two edges leave the atom at each of its vertices. \leavevmode\phantomsection\label{def:Fgraph}The edges that leave atoms form a $2$-regular graph $F$. Automorphisms of $G$ permute the atoms, so they preserve $F$. If $F$ has a double edge, then by transitivity every component of $F$ is a pair of vertices joined by two edges. Then $G$ is the two-way infinite path with multiplicities $r$ and $2$ in turn, and $\mu(G)=\sqrt{2r}>\sqrt{r+1}$.
+Otherwise replace the $r$ parallel edges of each atom by one edge, and let $M$ be the set of these new edges. The result is an infinite, connected, simple cubic graph $X$ with the perfect matching $M$. The automorphism group of $G$ acts on $X$, preserves $M$ and is transitive on the vertices. Exactly $r^{m(w)}$ walks on $G$ follow a self-avoiding walk $w$ on $X$, so $c_N(G)=\sum_wr^{m(w)}$. Since $3\le r\le6$, Theorem~\ref{thm:cubic} gives $\mu(G)\ge\theta_r\sqrt{r+1}>\sqrt{\Delta-1}$.\qed
+
+\medskip
+Every lower bound for $\mu(G)$ in this proof depends only on $\Delta$ and on the type. So for each $\Delta$ with $3\le\Delta\le8$ there is $\varepsilon>0$ such that $\mu(G)\ge\sqrt{\Delta-1}+\varepsilon$ for every $G\ne B_\Delta$ in Theorem~\ref{thm:main}.
+
+For the type $(2,2)$ the exit weights are $t$ once and $rt^2$ twice, so $\psi(1)\le\frac12\log\bigl(t(t+2rt^2)\bigr)$. The right side is $0$ for $\Delta=5$ and negative for $\Delta\ge6$ \cite[Section~6]{Shm26}. This is why Theorem~\ref{thm:cubic} is needed. For $\Delta=5$ the criterion gives the inequality of Theorem~\ref{thm:main} but does not show that it is strict.
+
+\section{Weighted walks on cubic graphs}\label{sec:weights}
+
+We first describe how walks on $X$ correspond to walks on a $4$-regular graph. Then we prove Theorem~\ref{thm:matching} and Proposition~\ref{prop:weak}.
+
+\subsection{Contracting the matching}\label{sec:contract}
+Let $X$ be an infinite, connected, simple cubic graph with a perfect matching $M$, and let $v_0$ be a vertex. \leavevmode\phantomsection\label{def:contract}The edges of $M$ are called \emph{inner} edges and the other edges \emph{outer} edges. Every vertex $x$ has one inner edge, whose other end is denoted $x'$, and two outer edges. A pair is a set $\{x,x'\}$. \leavevmode\phantomsection\label{def:tc}For a real number $r\ge2$ put
+\[
+t=\frac1{\sqrt{r+1}},\qquad c=\frac r{r+1}=rt^2=1-t^2 .
+\]
+Then $t\le c$, because $r^2\ge r+1$. When $X$ comes from a graph $G$ of degree $\Delta=r+2$ as in Section~\ref{sec:atoms}, this $t$ is the $t$ used there. \leavevmode\phantomsection\label{def:weight}We give an outer step the weight $t$ and an inner step the weight $rt$. The weight of a walk is the product of the weights of its steps, so
+\[
+\weight(w)=r^{m(w)}t^{|w|}=\frac{r^{m(w)}}{(r+1)^{|w|/2}} .
+\]
+
+\leavevmode\phantomsection\label{def:Hcontr}Let $H$ be the multigraph obtained from $X$ by contracting every inner edge. Its vertices are the pairs, and its edges are the outer edges. It is infinite, connected and $4$-regular. It has no loops, since $X$ is simple, but it can have parallel edges. Let $P_0$ be the pair that contains $v_0$.
+
+\leavevmode\phantomsection\label{def:straight}Let $\gamma=(e_1,\dots,e_n)$ be a self-avoiding walk on $H$ from $P_0$. In $X$ the outer edge $e_i$ leads from a vertex $x_i$ to a vertex $y_i$, and $x_{i+1}\in\{y_i,y_i'\}$. If $x_{i+1}=y_i$ we say that $\gamma$ goes \emph{straight} from $e_i$ to $e_{i+1}$, and if $x_{i+1}=y_i'$ we say that it \emph{crosses}. After $e_i$ there are three edges by which a walk can continue from the pair $\{y_i,y_i'\}$. One of them is straight and two are crossing (Figure~\ref{fig:pair}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\draw[line width=2pt] (0,0) -- (0,1.5);
+\draw[->,thick] (-1.8,1.5) -- (-0.1,1.5);
+\draw[->,thick] (0,1.5) -- (1.7,2.1);
+\draw[->,thick] (0,0) -- (-1.7,-0.4);
+\draw[->,thick] (0,0) -- (1.7,-0.4);
+\fill (0,1.5) circle (2.2pt) node[above=3pt] {$y_i$};
+\fill (0,0) circle (2.2pt) node[below=3pt] {$y_i'$};
+\node at (-1.2,1.8) {$e_i$};
+\node[right] at (1.75,2.1) {straight, weight $t$};
+\node[right] at (1.75,-0.4) {crossing, weight $rt\cdot t=c$};
+\node[left] at (-1.75,-0.4) {crossing, weight $c$};
+\end{tikzpicture}
+\caption{A walk enters a pair by the outer edge $e_i$. The thick edge is the inner edge.}\label{fig:pair}
+\end{figure}
+
+The walk $\gamma$ lifts to a self-avoiding walk on $X$ from $v_0$ that ends with $e_n$. We insert the inner edge at $\{y_i,y_i'\}$ if $\gamma$ crosses there, and we insert the inner edge $v_0v_0'$ at the beginning if $x_1=v_0'$. This is the only such walk with the outer edges $e_1,\dots,e_n$, so different walks $\gamma$ have different lifts. The lift has between $n$ and $2n$ steps. Its weight is
+\begin{equation}\label{eq:W}
+W(\gamma)=w_1\,w_2\cdots w_n,\qquad w_1\in\{t,c\},
+\end{equation}
+where $w_{i+1}=t$ if $\gamma$ goes straight from $e_i$ to $e_{i+1}$, and $w_{i+1}=c$ if it crosses.
+
+\begin{lemma}\label{lem:lift}
+Suppose that a group of automorphisms of $X$ preserves $M$ and is transitive on the vertices. Let $C>0$ and $\ell\ge1$, and suppose that $\sum_\gamma W(\gamma)\ge C\ell^n$ for every $n\ge1$, where the sum is over the $n$-step self-avoiding walks on $H$ from $P_0$. Then $\sum_wr^{m(w)}\ge\bigl(\ell^{1/2}\sqrt{r+1}\bigr)^N$ for every $N\ge1$, where the sum is over the $N$-step self-avoiding walks on $X$ from $v_0$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{def:zN}Let $z_N$ be the total weight of the $N$-step self-avoiding walks on $X$ from $v_0$. By transitivity it does not depend on $v_0$, so $(z_N)$ is submultiplicative. The lifts of the $n$-step walks $\gamma$ are different walks with between $n$ and $2n$ steps. So Lemma~\ref{lem:growth} with $\kappa=2$ gives $z_N\ge\ell^{N/2}$, and $z_N(r+1)^{N/2}=\sum_wr^{m(w)}$.
+\end{proof}
+
+\begin{lemma}\label{lem:four}
+Suppose that a group of automorphisms of $X$ preserves $M$ and is transitive on the vertices. Then
+\begin{enumerate}
+\item $|\pd S|\ge4$ for every finite nonempty union $S$ of pairs;
+\item no finite set of vertices of $X$ has exactly one leaving edge.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $G$ be the graph obtained from $X$ when each inner edge is replaced by four parallel edges. It is infinite, connected, vertex-transitive, $6$-regular and without loops. No inner edge leaves $S$, so $|\pd S|$ is the same in $X$ and in $G$. Suppose $\lambda(G)\le3$. By Section~\ref{sec:atoms} the atoms of $G$ have type $(2,1)$ or $(3,1)$. In the first case two vertices are joined by five parallel edges, but no two vertices of $G$ are joined by more than four. The second case is excluded because $a(\Delta-h)=15$ is odd. So $\lambda(G)\ge4$.
+
+(2) \leavevmode\phantomsection\label{def:Cset}Let $C$ be a finite set with exactly one leaving edge. The outer edges form a $2$-regular graph, so the number of outer edges that leave $C$ is even. Hence the leaving edge is an inner edge $uu'$, with $u'\in C$, and no outer edge leaves $C$. Then $C\cup\{u\}$ is a union of pairs, and only the two outer edges at $u$ leave it. This contradicts (1).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:matching}}
+\leavevmode\phantomsection\label{def:heavy}Call the edges of $M_2$ \emph{heavy} and the other outer edges \emph{light}. Each vertex of $X$ has one heavy and one light edge. Put $p(e)=c$ if $e$ is heavy and $p(e)=t^2$ if $e$ is light. We apply Proposition~\ref{prop:weights} to $H$ and $p$.
+
+At each pair there are two heavy and two light edges, and $2c+2t^2=2$. \leavevmode\phantomsection\label{def:ij}Let $S$ be a finite nonempty set of pairs, and let $i$ heavy and $j$ light edges leave the union of the pairs in $S$. Every vertex of $X$ has degree two in $M\cup M_2$, so the components of $M\cup M_2$ are two-way infinite paths. The union of $S$ is a finite set that meets at least one of these paths. No edge of $M$ leaves it, so $i$ is even and $i\ge2$. The outer edges form a $2$-regular graph, so $i+j$ is even, and $i+j\ge4$ by hypothesis. If $i\ge4$, then $p(\pd S)\ge4c>2$, since $c\ge\frac23$. If $i=2$, then $j\ge2$ and $p(\pd S)\ge2c+2t^2=2$. So Proposition~\ref{prop:weights} gives
+\begin{equation}\label{eq:heavy}
+\sum_{\gamma=(e_1,\dots,e_n)}\ \prod_{i=1}^np(e_i)\ \ge\ 1,
+\end{equation}
+where the sum is over the $n$-step self-avoiding walks on $H$ from $P_0$.
+
+We compare the product with $W(\gamma)$. \leavevmode\phantomsection\label{def:kk2}Let $\gamma$ contain $j$ light edges, and let it go straight $k$ times. When $\gamma$ goes straight, the two edges that it uses are the two outer edges at one vertex of $X$, so exactly one of them is light. A light edge can be used in this way at most twice, once at each end. So $k\le2j$. By \eqref{eq:W}, $W(\gamma)=w_1t^kc^{\,n-1-k}$. The product in \eqref{eq:heavy} is $t^{2j}c^{\,n-j}$. Therefore
+\[
+\frac{W(\gamma)}{\prod_ip(e_i)}=\frac{w_1}c\Bigl(\frac ct\Bigr)^{2j-k}c^{-j}\ \ge\ \frac{w_1}c\ \ge\ t,
+\]
+because $t\le c<1$. With \eqref{eq:heavy} this gives $\sum_\gamma W(\gamma)\ge t$. The lifts are among the walks in \eqref{eq:matching}, and all terms are positive, so \eqref{eq:matching} follows.
+
+Now suppose that a group of automorphisms preserves $M$ and is transitive on the vertices. The condition on $|\pd S|$ holds by Lemma~\ref{lem:four}(1), and Lemma~\ref{lem:lift} with $C=t$ and $\ell=1$ gives the last statement.\qed
+
+\subsection{Proof of Proposition~\ref{prop:weak}}
+We find an infinite self-avoiding walk from a given vertex $v$ in which every second step is inner. Let $X-v$ be the graph $X$ without the vertex $v$. \leavevmode\phantomsection\label{def:tutte}We first show that $X-v$ has a perfect matching. By a theorem of Tutte \cite[Theorem~A]{Tut50}, a locally finite graph $Y$ has a perfect matching if and only if, for every finite set $D$ of vertices of $Y$, the graph $Y-D$ has at most $|D|$ finite components with an odd number of vertices.
+
+\leavevmode\phantomsection\label{def:Dset}Let $D$ be a finite set of vertices of $X-v$, and let $k$ be the number of finite components of $X-v-D$ with an odd number of vertices. Let $S$ be the vertex set of such a component. The number $|\pd S|$ has the same parity as $3|S|$, so it is odd. By Lemma~\ref{lem:four}(2) it is at least $3$. All these edges end in $D\cup\{v\}$. There are at most $3(|D|+1)$ edges at $D\cup\{v\}$, so $k\le|D|+1$. If $k=|D|+1$, then every edge at $D\cup\{v\}$ leads to one of these $k$ components. Then $D\cup\{v\}$ together with the $k$ components is a finite set with no leaving edge, which is impossible. So $k\le|D|$, and $X-v$ has a perfect matching $M'$.
+
+\leavevmode\phantomsection\label{def:Mp}Consider the edges that belong to exactly one of $M$ and $M'$. The vertex $v$ is an end of one of them, the inner edge $vv'$. Every other vertex is an end of none or of two of them, one in $M$ and one in $M'$. So the component of $v$ is an infinite self-avoiding walk from $v$ whose steps are alternately in $M$ and in $M'\setminus M$, and the first step is in $M$. Its first $N$ steps contain at least $N/2$ inner edges. Since $r\ge1$, they contribute at least $r^{N/2}$ to the sum.\qed
+
+\section{Uniform spanning trees of a transitive graph of degree four}\label{sec:wired}
+
+\leavevmode\phantomsection\label{def:Gamma}In this section $H$ is an infinite, connected, $4$-regular multigraph without loops, and $\Gamma$ is a group of automorphisms of $H$ that is transitive on the vertices. For a function $u$ on the vertices let
+\[
+(Lu)(P)=\sum_{e:P\to Q}\bigl(u(P)-u(Q)\bigr),
+\]
+where the sum is over the four edges at $P$ and $Q$ is the other end of $e$. For $u\in\ell^2(H)$ we have
+\begin{equation}\label{eq:energy}
+\ip u{Lu}=\sum_e\bigl(u(P)-u(Q)\bigr)^2,
+\end{equation}
+where the sum is over all edges, and $P$, $Q$ are the ends of $e$. \leavevmode\phantomsection\label{def:be2}For an oriented edge $e$ from $P$ to $Q$ put $b_e=\delta_P-\delta_Q$. We write $-e$ for $e$ with the other orientation.
+
+\leavevmode\phantomsection\label{def:TR}Fix a vertex $P_0$. For $R\ge1$ let $H_R$ be the wired graph of Section~\ref{sec:tree} for the ball $B$ of radius $R$ around $P_0$, and let $T_R$ be the uniform spanning tree of $H_R$. Let $L_R$ be the restriction of $L$ to the functions supported on $B$, followed by the restriction to $B$. It is the operator $L$ of Lemma~\ref{lem:det} for $Q=H_R$ with unit weights. For edges $e,f$ of $H_R$ we write, with point masses outside $B$ replaced by $0$ in $b_e$ and $b_f$,
+\[
+K_R(e,f)=\ip{b_e}{L_R^{-1}b_f}.
+\]
+
+\leavevmode\phantomsection\label{def:phi}If $\varphi$ is supported on $B$, then
+\begin{equation}\label{eq:sup}
+\ip\varphi{L_R^{-1}\varphi}=\sup_u\bigl(2\ip\varphi u-\ip u{Lu}\bigr),
+\end{equation}
+where the supremum is over the functions $u$ supported on $B$. So the left side increases with $R$. For $\varphi=b_e$ it is a probability, hence at most $1$, and for $\varphi=b_e\pm b_f$ it is then at most $4$. \leavevmode\phantomsection\label{def:Klim}By polarisation the limits
+\[
+K(e,f)=\lim_{R\to\infty}K_R(e,f),\qquad p_e=K(e,e)
+\]
+exist. The matrix $K$ is positive semidefinite, and $K(-e,f)=-K(e,f)$. By \eqref{eq:sup}, $\ip{b_e}{L_R^{-1}b_e}$ and the corresponding numbers for $b_e\pm b_f$ converge to suprema over all finitely supported functions. These do not depend on $P_0$, and they are invariant under $\Gamma$. So $K$ is invariant under $\Gamma$. We say that $e$ is \emph{directed out of} its first vertex.
+
+\begin{lemma}\label{lem:K}
+\begin{enumerate}
+\item If $e$ is directed out of $P$, then $\sum_fK(e,f)=1$, where the sum is over the four edges $f$ directed out of $P$.
+\item At every vertex the four edges satisfy $\sum_ep_e=2$.
+\item Every edge has $p_e\ge\frac14$. If $e$ and $f$ are parallel and directed in the same way, then $K(e,g)=K(f,g)$ for every $g$, and $K(e,f)=p_e=p_f$. If $k$ edges are parallel to each other, then $p_e\le1/k$ for each of them.
+\item If $F$ is a finite set of edges and $e\in F$, then $\sum_{f\in F}K(e,f)^2\le p_e$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The sum of the functions $b_f$ is $L\delta_P$. If $P$ and its neighbours lie in $B$, then $\sum_fK_R(e,f)=\ip{b_e}{L_R^{-1}L_R\delta_P}=\ip{b_e}{\delta_P}=1$.
+
+(2) By \cite[Theorem~10.15]{LP16}, $p_e$ is the probability that $e$ belongs to the wired uniform spanning forest of $H$, and the expected degree of a vertex in this forest is $2$ when the graph is transitive \cite[Proposition~10.10]{LP16}. There is also a direct proof. \leavevmode\phantomsection\label{def:geps}For $\varepsilon>0$ let $g_\varepsilon(P,Q)=\ip{\delta_P}{(L+\varepsilon)^{-1}\delta_Q}$ on $\ell^2(H)$. By transitivity $g_\varepsilon(P,P)=g_\varepsilon$ does not depend on $P$. For an edge $e$ from $P$ to $Q$,
+\[
+\ip{b_e}{(L+\varepsilon)^{-1}b_e}=2g_\varepsilon-2g_\varepsilon(P,Q).
+\]
+The diagonal entry of $(L+\varepsilon)(L+\varepsilon)^{-1}$ at $P$ is $(4+\varepsilon)g_\varepsilon-\sum_{e:P\to Q}g_\varepsilon(P,Q)=1$. So the sum of the numbers $\ip{b_e}{(L+\varepsilon)^{-1}b_e}$ over the four edges at $P$ is
+\[
+8g_\varepsilon-2(4+\varepsilon)g_\varepsilon+2=2-2\varepsilon g_\varepsilon .
+\]
+As $\varepsilon\to0$, the number $\varepsilon g_\varepsilon$ tends to the squared norm of the projection of $\delta_P$ to the kernel of $L$ in $\ell^2(H)$. By \eqref{eq:energy} a function in the kernel is constant, so it is $0$. Hence $\varepsilon g_\varepsilon\to0$. On the other hand,
+\[
+\ip{b_e}{(L+\varepsilon)^{-1}b_e}=\sup_u\bigl(2\ip{b_e}u-\ip u{Lu}-\varepsilon\ip uu\bigr),
+\]
+and it is enough to take finitely supported $u$. When $\varepsilon$ decreases to $0$ this increases to $\sup_u(2\ip{b_e}u-\ip u{Lu})=p_e$.
+
+(3) The function $u=\frac14\delta_P$ in \eqref{eq:sup} gives $p_e\ge\frac12-\frac14$. If $e$ and $f$ are parallel and directed in the same way, then $b_e=b_f$. A tree contains at most one of $k$ parallel edges, and each of them belongs to $T_R$ with probability $K_R(e,e)$. So $kK_R(e,e)\le1$.
+
+(4) By Lemma~\ref{lem:det}, $K_R^2=K_R$. So the sum of $K_R(e,f)^2$ over all edges $f$ of $H_R$ is $K_R(e,e)$. Leave out the edges that are not in $F$ and let $R\to\infty$.
+\end{proof}
+
+For a self-avoiding walk $\gamma=(e_1,\dots,e_n)$ on $H$, with each edge directed as the walk uses it, put
+\begin{equation}\label{eq:Pi}
+\Pi(\gamma)=p_{e_1}\prod_{i=1}^{n-1}\Bigl(p_{e_{i+1}}-\frac{K(e_i,e_{i+1})^2}{p_{e_i}}\Bigr).
+\end{equation}
+All factors are nonnegative, since $K$ is positive semidefinite.
+
+\begin{lemma}\label{lem:pathK}
+For every $n\ge1$, the sum of $\det[K(e_i,e_j)]_{i,j=1}^n$ over the $n$-step self-avoiding walks $\gamma=(e_1,\dots,e_n)$ on $H$ from $P_0$ is at least $1$. Moreover $\det[K(e_i,e_j)]\le\Pi(\gamma)$ and $\det[K(e_i,e_j)]\le\prod_ip_{e_i}$.
+\end{lemma}
+
+\begin{proof}
+For $R\ge n$, Lemmas~\ref{lem:path} and~\ref{lem:det} show that the sum of $\det[K_R(e_i,e_j)]$ is at least $1$. The sum is finite, and we let $R\to\infty$. \leavevmode\phantomsection\label{def:vec}For the first bound write the positive semidefinite matrix $[K(e_i,e_j)]$ as the Gram matrix of vectors $a_1,\dots,a_n$ in a Euclidean space. Its determinant is $|a_1|^2$ multiplied by the squared distances of $a_{i+1}$ from the span of $a_1,\dots,a_i$, for $1\le i\le n-1$. Each of these is at most the squared distance of $a_{i+1}$ from the line spanned by $a_i$, which is the factor in \eqref{eq:Pi}. The second bound is Hadamard's inequality.
+\end{proof}
+
+The first statement of Lemma~\ref{lem:pathK} is \cite[Lemma~2]{Shm26b} for cubic graphs with weights. As in \cite[Section~2]{HSS93}, a bound for each new edge given the previous part of the walk leads to a lower bound for the number of walks. The identity in Lemma~\ref{lem:K}(2) is Foster's rule. Markowsky and Palacios \cite[Corollary~1]{MP17} proved it for transitive graphs in which large finite subgraphs have relatively small boundary.
+
+\section{A matrix of size two}\label{sec:matrix}
+
+From here to the end of Section~\ref{sec:six}, $X$, $M$ and $r$ are as in Theorem~\ref{thm:cubic}, and $H$, $P_0$, $t$, $c$ and $W(\gamma)$ are as in Section~\ref{sec:contract}. The group $\Gamma$ of automorphisms of $X$ given in the theorem permutes the pairs, so it acts on $H$ and is transitive on its vertices. We use the results of Section~\ref{sec:wired} for $H$ and $\Gamma$.
+
+\subsection{H\"older's inequality}
+The path inequality of Lemma~\ref{lem:pathK} bounds the total weight of the walks from below once the following sum is controlled.
+
+\begin{lemma}\label{lem:holder}
+\leavevmode\phantomsection\label{def:holder}Let $q>1$, $C>0$ and $0<\Lambda\le1$, and suppose that
+\begin{equation}\label{eq:holder}
+\sum_\gamma\Pi(\gamma)^q\,W(\gamma)^{1-q}\ \le\ C\Lambda^{n}
+\end{equation}
+for every $n\ge1$, where the sum is over the $n$-step self-avoiding walks on $H$ from $P_0$. Then
+\[
+\sum_wr^{m(w)}\ \ge\ \Bigl(\Lambda^{-\frac1{2(q-1)}}\sqrt{r+1}\Bigr)^N
+\]
+for every $N\ge1$, where the sum is over the $N$-step self-avoiding walks on $X$ from $v_0$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:pathK} and H\"older's inequality with exponents $q$ and $q/(q-1)$,
+\[
+1\ \le\ \sum_\gamma\Pi(\gamma)W(\gamma)^{-\frac{q-1}q}\cdot W(\gamma)^{\frac{q-1}q}\ \le\ \Bigl(\sum_\gamma\Pi(\gamma)^qW(\gamma)^{1-q}\Bigr)^{\frac1q}\Bigl(\sum_\gamma W(\gamma)\Bigr)^{\frac{q-1}q}.
+\]
+So $\sum_\gamma W(\gamma)\ge(C\Lambda^n)^{-1/(q-1)}$, and Lemma~\ref{lem:lift} applies with $\ell=\Lambda^{-1/(q-1)}$.
+\end{proof}
+
+\subsection{The numbers $K$ at one pair}
+\leavevmode\phantomsection\label{def:palpha}Consider a pair $\{x,x'\}$ and direct its four outer edges out of it. A walk enters the pair by one of these edges with the other orientation. This changes only the sign of $K$, and only squares of $K$ occur in \eqref{eq:Pi}. By transitivity the two numbers $p_e$ at the two outer edges at $x$ are, up to order, the same for every vertex $x$ of $X$. By Lemma~\ref{lem:K}(2) their sum is $1$. We write them as $p_\alpha\ge p_\beta$. Then $p_\beta\ge\frac14$ by Lemma~\ref{lem:K}(3), so
+\begin{equation}\label{eq:prange}
+\tfrac12\le p_\alpha\le\tfrac34,\qquad p_\beta=1-p_\alpha .
+\end{equation}
+
+\leavevmode\phantomsection\label{def:kk}For real numbers $p_\alpha$, $k_1$, $k_2$ with \eqref{eq:prange} put
+\begin{equation}\label{eq:Kab}
+K_\alpha=p_\beta-k_1-k_2,\qquad K_\beta=p_\alpha-k_1-k_2,\qquad D_i=p_\alpha p_\beta-k_i^2\quad(i=1,2).
+\end{equation}
+\leavevmode\phantomsection\label{def:region}Let $\mathcal R$ be the set of all $(p_\alpha,k_1,k_2)$ with \eqref{eq:prange} and
+\begin{equation}\label{eq:region}
+|k_1|,|k_2|\le\sqrt{p_\alpha p_\beta},\qquad |K_\alpha|\le p_\alpha,\qquad |K_\beta|\le p_\beta .
+\end{equation}
+\leavevmode\phantomsection\label{def:Aqm}For $q>1$ and a point of $\mathcal R$ let $A_q(p_\alpha,k_1,k_2)$ be the symmetric matrix with the entries
+\begin{equation}\label{eq:A}
+\begin{gathered}
+A_{\alpha\alpha}=c^{1-q}\Bigl(p_\alpha-\frac{K_\alpha^2}{p_\alpha}\Bigr)^q,\qquad
+A_{\beta\beta}=c^{1-q}\Bigl(p_\beta-\frac{K_\beta^2}{p_\beta}\Bigr)^q,\\
+A_{\alpha\beta}=A_{\beta\alpha}=\frac{t^{1-q}D_1^q+c^{1-q}D_2^q}{(p_\alpha p_\beta)^{q/2}} .
+\end{gathered}
+\end{equation}
+
+\begin{lemma}\label{lem:matrix}
+There is a point $(p_\alpha,k_1,k_2)\in\mathcal R$ such that, for every $q>1$, \eqref{eq:holder} holds with $\Lambda$ equal to the largest eigenvalue of $A_q(p_\alpha,k_1,k_2)$ and with some $C>0$.
+\begin{enumerate}
+\item \leavevmode\phantomsection\label{def:alphax}If $p_\alpha>p_\beta$, let $\alpha_x$ and $\beta_x$ be the outer edges at $x$ with $p_{\alpha_x}=p_\alpha$ and $p_{\beta_x}=p_\beta$, directed out of $\{x,x'\}$. Then we can take
+\[
+k_1=K(\alpha_x,\beta_x),\qquad k_2=K(\alpha_x,\beta_{x'}),
+\]
+and we have $K_\alpha=K(\alpha_x,\alpha_{x'})$ and $K_\beta=K(\beta_x,\beta_{x'})$. These four numbers do not depend on $x$.
+\item \leavevmode\phantomsection\label{def:efour}If $p_\alpha=p_\beta=\frac12$, let $e_1,e_2$ be the outer edges at $x$ and $e_3,e_4$ the outer edges at $x'$, directed out of $\{x,x'\}$. Then we can take $k_1=K(e_1,e_2)=K(e_3,e_4)$ and $k_2=K(e_1,e_3)=K(e_2,e_4)$, and we have $K_\alpha=K_\beta=K(e_1,e_4)=K(e_2,e_3)$. The number $k_1$ and the set $\{k_2,K_\alpha\}$ do not depend on $x$. In this case
+\begin{equation}\label{eq:equal}
+\Lambda=t^{1-q}\bigl(\tfrac12-2k_1^2\bigr)^q+c^{1-q}\Bigl(\bigl(\tfrac12-2k_2^2\bigr)^q+\bigl(\tfrac12-2K_\alpha^2\bigr)^q\Bigr).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The property $p_e=p_\alpha$ depends only on the unoriented edge $e$, and $\Gamma$ preserves it. So $\Gamma$ maps the edges $\alpha_x$, $\beta_x$ to edges of the same kind. Hence $K(\alpha_x,\beta_x)$, $K(\alpha_x,\beta_{x'})$, $K(\alpha_x,\alpha_{x'})$ and $K(\beta_x,\beta_{x'})$ do not depend on $x$. An automorphism that maps $x$ to $x'$ maps $x'$ to $x$, so $K(\alpha_{x'},\beta_x)=K(\alpha_x,\beta_{x'})$. Lemma~\ref{lem:K}(1) for $\alpha_x$ and for $\beta_x$ gives
+\[
+p_\alpha+k_1+k_2+K(\alpha_x,\alpha_{x'})=1,\qquad p_\beta+k_1+k_2+K(\beta_x,\beta_{x'})=1,
+\]
+which is \eqref{eq:Kab}. The conditions \eqref{eq:region} hold because $K$ is positive semidefinite.
+
+Suppose that a walk enters a pair by an $\alpha$-edge at $x$. It can go straight along $\beta_x$, or cross and continue along $\alpha_{x'}$ or $\beta_{x'}$. The corresponding factors in \eqref{eq:Pi} are
+\[
+p_\beta-\frac{k_1^2}{p_\alpha}=\frac{D_1}{p_\alpha},\qquad p_\alpha-\frac{K_\alpha^2}{p_\alpha},\qquad p_\beta-\frac{k_2^2}{p_\alpha}=\frac{D_2}{p_\alpha},
+\]
+and the weights in \eqref{eq:W} are $t$, $c$ and $c$. If the walk enters by a $\beta$-edge, exchange $\alpha$ and $\beta$. \leavevmode\phantomsection\label{def:J}Let $J$ be the $2\times2$ matrix whose entry $J_{ij}$, for $i,j\in\{\alpha,\beta\}$, is the sum of $(\text{factor})^q(\text{weight})^{1-q}$ over the continuations along $j$-edges after entering by an $i$-edge. Then $J_{\alpha\alpha}=A_{\alpha\alpha}$, $J_{\beta\beta}=A_{\beta\beta}$ and
+\[
+J_{\alpha\beta}=\frac{t^{1-q}D_1^q+c^{1-q}D_2^q}{p_\alpha^q}=\Bigl(\frac{p_\beta}{p_\alpha}\Bigr)^{q/2}A_{\alpha\beta},\qquad
+J_{\beta\alpha}=\Bigl(\frac{p_\alpha}{p_\beta}\Bigr)^{q/2}A_{\alpha\beta}.
+\]
+So $J=UA_qU^{-1}$ with the diagonal matrix $U=\operatorname{diag}\bigl(p_\alpha^{-q/2},p_\beta^{-q/2}\bigr)$. The entries of $A_q^{\,n-1}$ are at most $\Lambda^{n-1}$, and $p_\alpha\le3p_\beta$, so the entries of $J^{n-1}$ are at most $3^{q/2}\Lambda^{n-1}$. There are four choices for the first edge of $\gamma$, and it contributes at most $t^{1-q}$ to $\Pi(\gamma)^qW(\gamma)^{1-q}$. If we drop the condition that $\gamma$ is self-avoiding, we only add nonnegative terms. Hence
+\[
+\sum_\gamma\Pi(\gamma)^qW(\gamma)^{1-q}\ \le\ 4t^{1-q}\cdot2\cdot3^{q/2}\,\Lambda^{n-1}.
+\]
+
+(2) An automorphism that maps $x$ to $x'$ maps $\{e_1,e_2\}$ to $\{e_3,e_4\}$, so $K(e_1,e_2)=K(e_3,e_4)=k_1$. \leavevmode\phantomsection\label{def:Kij}Write $K_{ij}=K(e_i,e_j)$. By Lemma~\ref{lem:K}(1) for the four edges,
+\[
+K_{13}+K_{14}=K_{23}+K_{24}=K_{13}+K_{23}=K_{14}+K_{24}=\tfrac12-k_1 .
+\]
+So $K_{13}=K_{24}$ and $K_{14}=K_{23}$. With $k_2=K_{13}$ this gives $K_{14}=\frac12-k_1-k_2=K_\alpha=K_\beta$, and \eqref{eq:region} holds. By transitivity $k_1$ and the set $\{K_{13},K_{14}\}$ are the same for every pair. After entering by any of the four edges, the walk can go straight with the factor $\frac12-2k_1^2$, or cross with the factors $\frac12-2K_{13}^2$ and $\frac12-2K_{14}^2$. So the sum of $(\text{factor})^q(\text{weight})^{1-q}$ over the three continuations is always the right side of \eqref{eq:equal}, and \eqref{eq:holder} holds with this number as $\Lambda$ and $C=4t^{1-q}/\Lambda$. In $A_q(\frac12,k_1,k_2)$ the two diagonal entries are equal to $c^{1-q}(\frac12-2K_\alpha^2)^q$. The other entries are $t^{1-q}(\frac12-2k_1^2)^q+c^{1-q}(\frac12-2k_2^2)^q$. So the right side of \eqref{eq:equal} is the largest eigenvalue.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:cubic} for $r=3,4,5$}
+We take $q=3$.
+
+\begin{lemma}\label{lem:boxes}
+For every point of $\mathcal R$ the largest eigenvalue of $A_3(p_\alpha,k_1,k_2)$ is at most $\frac9{10}$ if $r=3$ or $r=4$, and at most $\frac{47}{50}$ if $r=5$.
+\end{lemma}
+
+\begin{proof}
+The proof is a computation in rational arithmetic, done by the program \texttt{bnb.py}. \leavevmode\phantomsection\label{def:Lzero}Let $\Lambda_0$ be the bound in the lemma. The region $\mathcal R$ is contained in the box $[\frac12,\frac34]\times[-\frac12,\frac12]^2$. The program divides this box repeatedly by halving the longest side of a part, until for each part it has shown either that the part does not meet $\mathcal R$ or that the bound holds on its intersection with $\mathcal R$.
+
+\leavevmode\phantomsection\label{def:box}Let $[p_0,p_1]\times I_1\times I_2$ be one of the parts, and put $g=p_0(1-p_0)$. This is the largest value of $p_\alpha p_\beta$ on the part. By interval arithmetic the program finds rational lower bounds $m_i$ for $k_i^2$, $n_\alpha$ for $K_\alpha^2$ and $n_\beta$ for $K_\beta^2$. \leavevmode\phantomsection\label{def:nu}For fixed $\nu\ge0$ the function $s-\nu/s$ is increasing for $s>0$. So on the intersection of the part with $\mathcal R$
+\begin{equation}\label{eq:box}
+p_\alpha-\frac{K_\alpha^2}{p_\alpha}\le p_1-\frac{n_\alpha}{p_1},\qquad
+p_\beta-\frac{K_\beta^2}{p_\beta}\le 1-p_0-\frac{n_\beta}{1-p_0},\qquad
+\frac{D_i}{\sqrt{p_\alpha p_\beta}}\le\frac{g-m_i}{\sqrt g} .
+\end{equation}
+\leavevmode\phantomsection\label{def:athree}Hence the diagonal entries of $A_3$ are at most the rational numbers
+\[
+a_1=c^{-2}\Bigl(p_1-\frac{n_\alpha}{p_1}\Bigr)^3,\qquad a_2=c^{-2}\Bigl(1-p_0-\frac{n_\beta}{1-p_0}\Bigr)^3,
+\]
+and the square of $A_{\alpha\beta}$ is at most the rational number $a_3=g^{-3}\bigl(t^{-2}(g-m_1)^3+c^{-2}(g-m_2)^3\bigr)^2$. The bound holds on the part if $a_1<\Lambda_0$, $a_2<\Lambda_0$ and $(\Lambda_0-a_1)(\Lambda_0-a_2)\ge a_3$. The program ends with every part settled. A second program, \texttt{second\_bnb.py}, which was written separately, does the same in the coordinates $p_\alpha$, $k_1+k_2$, $k_1-k_2$ with integers and with every bound rounded in the safe direction. It also ends with every part settled. Table~\ref{tab:boxes} gives the number of parts on which the bound was shown.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccccc}
+\toprule
+$r$ & $q$ & bound $\Lambda_0$ & parts, first program & parts, second program\\
+\midrule
+$3$ & $3$ & $9/10$ & $105$ & $104$\\
+$4$ & $3$ & $9/10$ & $219$ & $219$\\
+$5$ & $3$ & $47/50$ & $2601$ & $2693$\\
+$6$ & $5/2$ & $999/1000$ & $29235$ & $33739$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The computations for Lemma~\ref{lem:boxes} and Lemma~\ref{lem:six}.}\label{tab:boxes}
+\end{table}
+
+By Lemmas~\ref{lem:matrix} and~\ref{lem:boxes}, \eqref{eq:holder} holds with $q=3$ and $\Lambda=\Lambda_0$. Lemma~\ref{lem:holder} gives $\sum_wr^{m(w)}\ge(\Lambda_0^{-1/4}\sqrt{r+1})^N$. This is Theorem~\ref{thm:cubic} for $r=3,4,5$.
+
+\section{The case $r=6$}\label{sec:six}
+
+For $r=6$ we take $q=\frac52$. On the whole region $\mathcal R$ the largest eigenvalue of $A_{5/2}$ is not always less than $1$, and we use Lemma~\ref{lem:K}(4) to make the region smaller. This is possible when $H$ has no parallel edges. We treat graphs with parallel edges separately.
+
+\subsection{No parallel edges}
+Suppose that $H$ has no parallel edges, and let $(p_\alpha,k_1,k_2)$ be the point given by Lemma~\ref{lem:matrix}. Suppose first that $p_\alpha>p_\beta$. \leavevmode\phantomsection\label{def:yy}Let $e=\alpha_x$, and let it lead to the pair $\{y,y'\}$ with $y$ as its other end. The three other edges at $\{x,x'\}$ and the three other edges at $\{y,y'\}$ are six different edges. The numbers $K(e,\cdot)^2$ are $K_\alpha^2$, $k_1^2$, $k_2^2$ for the first three and also for the second three, since $e$ is the edge $\alpha_y$ with the other orientation. Lemma~\ref{lem:K}(4) gives $p_\alpha^2+2(K_\alpha^2+k_1^2+k_2^2)\le p_\alpha$. The same argument applies to $\beta_x$. As $p_\alpha(1-p_\alpha)=p_\beta(1-p_\beta)=p_\alpha p_\beta$, we obtain
+\begin{equation}\label{eq:bessel}
+2(K_\alpha^2+k_1^2+k_2^2)\le p_\alpha p_\beta,\qquad 2(K_\beta^2+k_1^2+k_2^2)\le p_\alpha p_\beta .
+\end{equation}
+If $p_\alpha=p_\beta=\frac12$, the same argument with $e=e_1$ gives \eqref{eq:bessel}, because $K_\alpha=K_\beta$ and the three squares are $k_1^2$, $k_2^2$, $K_\alpha^2$ at both ends of $e_1$.
+
+\begin{lemma}\label{lem:six}
+Let $r=6$. At every point of $\mathcal R$ that satisfies \eqref{eq:bessel}, the largest eigenvalue of $A_{5/2}(p_\alpha,k_1,k_2)$ is at most $\frac{999}{1000}$.
+\end{lemma}
+
+\begin{proof}
+The method is that of Lemma~\ref{lem:boxes}, with the same box, and the program is \texttt{bnb6.py}. A part is discarded if the lower bounds $m_1,m_2,n_\alpha,n_\beta$ show that \eqref{eq:bessel} fails on it. The entries of the matrix are now
+\[
+c^{-\frac32}\Bigl(p_\alpha-\frac{K_\alpha^2}{p_\alpha}\Bigr)^{\frac52},\qquad
+c^{-\frac32}\Bigl(p_\beta-\frac{K_\beta^2}{p_\beta}\Bigr)^{\frac52},\qquad
+t^{-\frac32}\Bigl(\frac{D_1}{\sqrt{p_\alpha p_\beta}}\Bigr)^{\frac52}+c^{-\frac32}\Bigl(\frac{D_2}{\sqrt{p_\alpha p_\beta}}\Bigr)^{\frac52}.
+\]
+They are bounded by \eqref{eq:box}. Every square root is replaced by a rational upper bound with denominator $10^8$, which is computed with integer square roots. Every part is settled. The second program confirms this in the same way as before (Table~\ref{tab:boxes}).
+\end{proof}
+
+By Lemmas~\ref{lem:matrix}, \ref{lem:six} and~\ref{lem:holder}, $\sum_w6^{m(w)}\ge\bigl((\frac{1000}{999})^{1/3}\sqrt7\bigr)^N$ when $H$ has no parallel edges.
+
+\subsection{Parallel edges with equal probabilities}\label{sec:parallel}
+Suppose that $H$ has parallel edges and that $p_\alpha=p_\beta=\frac12$. By Lemma~\ref{lem:K}(3) at most two edges are parallel to each other. By transitivity every vertex of $H$ is an end of two parallel edges. Since $k_1$ and $\{k_2,K_\alpha\}$ are the same for all pairs, we may compute them at any pair. We use the notation of Lemma~\ref{lem:matrix}(2) and $K_{ij}=K(e_i,e_j)$.
+
+If $e_1$ and $e_2$ are parallel, Lemma~\ref{lem:K}(3) gives $k_1=K_{12}=\frac12$ and $K_{13}=K_{23}$. So $k_2=K_\alpha$. Since $k_2+K_\alpha=\frac12-k_1=0$, both are $0$, and by \eqref{eq:equal}
+\[
+\Lambda=2\cdot2^{-5/2}\Bigl(\frac76\Bigr)^{3/2}<0.45 .
+\]
+The case in which $e_3$ and $e_4$ are parallel is the same. If $e_1$ and $e_3$ are parallel, then $k_2=K_{13}=\frac12$ and $K_{12}=K_{32}$, that is, $k_1=K_\alpha$. Since $k_1+K_\alpha=\frac12-k_2=0$, both are $0$, and
+\[
+\Lambda=2^{-5/2}\Bigl(7^{3/4}+\Bigl(\frac76\Bigr)^{3/2}\Bigr)<0.984 .
+\]
+In the remaining cases one edge at $x$ and one edge at $x'$ are parallel, and after renaming the edges we are in the last case. So \eqref{eq:holder} holds with $q=\frac52$ and $\Lambda=0.984<\frac{999}{1000}$, and Lemma~\ref{lem:holder} gives Theorem~\ref{thm:cubic}.
+
+\subsection{Blocks}\label{sec:blocks}
+Suppose that $H$ has parallel edges and that $p_\alpha>p_\beta$. Parallel edges have the same $p_e$, and $p_e\le\frac12$ by Lemma~\ref{lem:K}(3). Since $p_\alpha>\frac12$, they are $\beta$-edges. The only $\beta$-edges at $\{x,x'\}$ are $\beta_x$ and $\beta_{x'}$, so by transitivity these two are parallel for every pair $\{x,x'\}$.
+
+Let $y$ be the other end of $\beta_x$ in $X$. Since $y$ has only one $\beta$-edge, the other end of $\beta_{x'}$ is $y'$. So $x,x',y',y$ are the vertices of a $4$-cycle in $X$ with the inner edges $xx'$ and $yy'$. \leavevmode\phantomsection\label{def:block}We call $\{x,x',y,y'\}$ a \emph{block}. The blocks partition the vertices of $X$, and $\Gamma$ permutes them. The $\alpha$-edge at each vertex of a block leaves the block, because an $\alpha$-edge between $\{x,x'\}$ and $\{y,y'\}$ would be parallel to a $\beta$-edge.
+
+\leavevmode\phantomsection\label{def:Hprime}Contract each block to a vertex. The result is an infinite, connected, $4$-regular multigraph $H'$ without loops, whose edges are the $\alpha$-edges. The group $\Gamma$ acts on $H'$ and is transitive on its vertices. We apply Section~\ref{sec:wired} to $H'$. Since $\Gamma$ is transitive on the vertices of $X$, and each of them has one $\alpha$-edge, all edges of $H'$ have the same $p_e$, which is $\frac12$ by Lemma~\ref{lem:K}(2). By Lemma~\ref{lem:pathK}, with the second bound for the determinant, there are at least $2^n$ self-avoiding walks with $n$ steps on $H'$ from the block of $v_0$.
+
+Suppose that a walk on $X$ enters a block at $x$. We compute the total weight of the ways to go inside the block from $x$ to another vertex and then to take the $\alpha$-edge at that vertex. The $4$-cycle contains two paths from $x$ to each other vertex. With $rt\cdot t=c$ the three totals are
+\begin{align*}
+\text{to }x'&:\quad rt\cdot t+(t\cdot rt\cdot t)\,t=\frac{r(r+2)}{(r+1)^2}=\frac{48}{49},\\
+\text{to }y&:\quad t\cdot t+(rt\cdot t\cdot rt)\,t=\frac{r^2+r+1}{(r+1)^2}=\frac{43}{49},\\
+\text{to }y'&:\quad 2(rt\cdot t)\,t=\frac{2r}{(r+1)^{3/2}}=\frac{12}{7\sqrt7}>0.647 .
+\end{align*}
+In the block of $v_0$ the walk can also take the $\alpha$-edge at $v_0$, with weight $t$, and $t<0.647$. So the self-avoiding walks on $X$ from $v_0$ that follow an $n$-step self-avoiding walk on $H'$ and end with its last edge have total weight at least
+\[
+2^n\,t\,(0.647)^{n-1}\ \ge\ t\,(1.29)^n .
+\]
+They have between $n$ and $4n$ steps. The total weights $z_N$ of the $N$-step self-avoiding walks on $X$ are submultiplicative, as in the proof of Lemma~\ref{lem:lift}. By Lemma~\ref{lem:growth} with $\kappa=4$, $z_N\ge(1.29)^{N/4}\ge(\frac{1000}{999})^{N/3}$. This completes the proof of Theorem~\ref{thm:cubic}.\qed
+
+\section{Examples}\label{sec:examples}
+
+Each graph $X$ with a perfect matching $M$ as in Theorem~\ref{thm:cubic} gives, for each integer $r\ge1$, a graph of degree $r+2$ when its inner edges are replaced by $r$ parallel edges. In the following four examples the matching $M_2$ of Theorem~\ref{thm:matching} exists. So the connective constant of this graph is at least $\sqrt{r+1}$ for every $r\ge2$.
+
+\emph{The ladder.} Let $X$ be the two-way infinite ladder, and let the inner edges be the rungs. Let $M_2$ consist of every second edge on each side of the ladder, chosen so that of two opposite edges exactly one belongs to $M_2$. Then $M\cup M_2$ is one infinite path.
+
+\emph{The hexagonal lattice.} Let the inner edges be the edges of one direction, and let $M_2$ be the set of edges of a second direction. The components of $M\cup M_2$ are infinite paths. The translations and the half-turns of the lattice preserve $M$ and act transitively on the vertices.
+
+\emph{The lamplighter graph.} \leavevmode\phantomsection\label{def:lamp}The vertices are the pairs $(x,Y)$, where $x$ is an integer and $Y$ is a finite set of integers. We write $\triangle$ for the symmetric difference. The inner edge at $(x,Y)$ leads to $(x,Y\mathbin{\triangle}\{x\})$, and the outer edges lead to $(x+1,Y)$ and $(x-1,Y)$. This graph is infinite, connected, simple and cubic. For every integer $k$ and every finite set $Z$ of integers, the map $(x,Y)\mapsto(x+k,(Y+k)\mathbin{\triangle}Z)$ is an automorphism that preserves the inner edges, where $Y+k=\{y+k:y\in Y\}$. These maps act transitively. Let $M_2$ consist of the edges between $(x,Y)$ and $(x+1,Y)$ for which $x-|Y|$ is even. Follow such an edge from $(x,Y)$ to $(x+1,Y)$ and then the inner edge to $(x+1,Y\mathbin{\triangle}\{x+1\})$. The two parities at the new vertex are again equal, so the next edge of $M_2$ leads to $x+2$. Hence the components of $M\cup M_2$ are infinite.
+
+\emph{Cayley graphs of groups generated by three involutions.} \leavevmode\phantomsection\label{def:invol}Let a group be generated by three different involutions $\sigma$, $\rho_1$, $\rho_2$, and let the inner edges be the edges of $\sigma$ in the Cayley graph. If $\sigma\rho_1$ has infinite order, then we can take for $M_2$ the edges of $\rho_1$, because the components of $M\cup M_2$ are the cosets of the infinite dihedral group generated by $\sigma$ and $\rho_1$.
+
+There is no matching $M_2$ if the outer edges contain an odd cycle, because the outer edges form a $2$-regular graph. For example, replace each vertex of the hexagonal lattice by a triangle, and let the inner edges be the old edges. The outer edges form triangles. The automorphism group of the hexagonal lattice is transitive on the oriented edges, so it acts transitively on the vertices of this graph.
+
+\section{Open problems}\label{sec:open}
+
+The first and third questions are cases of the question of Grimmett and Li that remain open. The others concern the hypotheses and the constants in our theorems.
+
+\begin{question}\label{q:large}
+Let $X$ and $M$ be as in Theorem~\textup{\ref{thm:cubic}} and let $r\ge7$. Is $\sum_wr^{m(w)}\ge(r+1)^{N/2}$ for every $N\ge1$?
+\end{question}
+
+This is the case of the question of Grimmett and Li for $\Delta=r+2\ge9$ in which the atoms are pairs joined by $\Delta-2$ edges. By Theorem~\ref{thm:matching} the answer is yes when the matching $M_2$ exists. The proof of Theorem~\ref{thm:cubic} does not extend to $r=7$ as it stands. Let $p_\alpha=\frac12$, $k_1=\frac1{20}$ and $k_2=\frac9{40}$. Then $K_\alpha=\frac9{40}$, and \eqref{eq:bessel} holds. For $r=7$ the right side of \eqref{eq:equal} is a convex function of $q$ at this point, and its minimum over $q>1$ is $1.05$ to two decimals. So the inequality $\Lambda<1$ fails for every exponent $q$. We do not know whether these values of $K$ occur for a graph. The bound in \eqref{eq:Pi} uses only the previous edge, and a bound that uses the two previous edges would be better.
+
+\begin{question}\label{q:matching}
+Let $X$ and $M$ be as in Theorem~\textup{\ref{thm:cubic}}, and suppose that the edges outside $M$ contain no cycle of odd length. Do they always contain a perfect matching $M_2$ such that $M\cup M_2$ has no finite component?
+\end{question}
+
+Consider the hexagonal lattice with its edges coloured in three colours so that each cycle with two colours is a hexagon, and let $M$ be one of the colours. If $M_2$ is another colour, then $M\cup M_2$ consists of hexagons. The outer edges form hexagons too, and $M_2$ can be chosen in two ways on each of them. These hexagons lie in rows. If $M_2$ has one of the two other colours in every second row and the other colour in the remaining rows, then every component of $M\cup M_2$ is infinite: it stays between two neighbouring rows of hexagons and moves along them in one direction at each end. We do not know how to make such a choice in general.
+
+\begin{question}\label{q:types}
+Is $\mu(G)\ge\sqrt{\Delta-1}$ when the atoms of $G$ have type $(2,3)$ and $\Delta\ge11$?
+\end{question}
+
+Here the exit weights are $t$ twice and $(\Delta-3)t^2$ three times. \leavevmode\phantomsection\label{def:sopen}With $s=\sqrt{\Delta-1}$ we have $W(0)W(4)=(3s^2+2s-6)/s^3$. This is $1$ for $\Delta=10$ and less than $1$ for $\Delta\ge11$, so $\psi(2)<0$ and Lemma~\ref{lem:criterion} does not apply. The contracted graph has degree six. For it the argument of Section~\ref{sec:matrix} leads to matrices with more parameters.
+
+\begin{question}\label{q:odd}
+\leavevmode\phantomsection\label{def:nuopen}Let $\Delta\ge3$ be odd. What is the largest number $\nu$ such that, in every graph $G$ as in Theorem~\textup{\ref{thm:cut}}, the number of $n$-step self-avoiding walks from each vertex is at least $\nu^{n-o(n)}$? Here $o(n)$ may depend on $G$ and on the vertex.
+\end{question}
+
+Theorem~\ref{thm:cut} gives $\nu\ge\Delta/2$. For even $\Delta$ equality holds for the path with all multiplicities equal to $\Delta/2$. For odd $\Delta$ there is no such path. In a $\Delta$-regular two-way infinite path the multiplicities are $k$ and $\Delta-k$ in turn, and two adjacent vertices have $2k$ or $2(\Delta-k)$ leaving edges, so $\lambda(G)<\Delta$ when $\Delta$ is odd.
+
+\begin{question}\label{q:limit}
+What are the lower and upper limits of $\mu_{\min}(\Delta)/\Delta$ as $\Delta\to\infty$?
+\end{question}
+
+They lie between $\frac12$ and $1$ by Corollary~\ref{cor:simple}. In the proof every edge belongs to the tree with probability close to $2/\Delta$, and the probability that the tree contains a walk is bounded by the product of these numbers. The determinant in Lemma~\ref{lem:det} is smaller than this product unless the edges of the walk are orthogonal with respect to $K$, and the proof does not estimate the difference.
+
+\section*{Data and code availability}
+No data were used. The programs for Lemmas~\ref{lem:exit}, \ref{lem:boxes} and~\ref{lem:six} are in the folder \texttt{anc} that accompanies the source of this paper. They are \texttt{check\_atoms.py}, \texttt{bnb.py} and \texttt{bnb6.py}, and for the second computations \texttt{second\_atoms.py} and \texttt{second\_bnb.py}. They use only the standard library of Python. The program \texttt{bnb6.py} ran for about two minutes on a laptop computer.
+The programs, the source files and the compiled paper are at
+\url{https://github.com/yspennstate/spanning-trees-connective-constants}. The research methodology is documented at
+\url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at
+\url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+The author acknowledges the Math Brain~\cite{MathBrain,MathBrainPaper} and Brain Framework~\cite{BrainFramework}
+research infrastructure used during this study.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the
+Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\clearpage
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving problems. Claude agents (Claude Opus 5.6, Anthropic) found the proofs of Theorems~\ref{thm:cut}, \ref{thm:main}, \ref{thm:cubic} and~\ref{thm:matching} and of Proposition~\ref{prop:weak}, wrote the programs and prepared the manuscript. Another Claude agent checked the proofs and wrote the second programs. A further Claude agent read the proofs, compared most of the cited statements with their sources and edited the text. No proof assistant was used, and no independent check by a person is claimed.
+The questions and the bridge graph are due to Grimmett and Li~\cite{GL15,GL19}. The determinant formula is due to Burton and Pemantle~\cite{BP93}, the description of the spanning tree polytope to Edmonds~\cite{Edm71}, the use of random spanning trees with prescribed edge probabilities to Asadpour, Goemans, M\k{a}dry, Oveis Gharan and Saberi~\cite{AGMOS17}, and the matching theorem used for Proposition~\ref{prop:weak} to Tutte~\cite{Tut50}. The partition into atoms and the criterion of Section~\ref{sec:atoms} are from~\cite{Shm26}, and the path inequality for spanning trees is from~\cite{Shm26b}. For uniform spanning trees and $\mathbb Z^d$ the method is essentially due to Hara, Slade and Sokal~\cite{HSS93}. The contribution here is the combination of the path inequality with prescribed edge probabilities in Section~\ref{sec:tree}, the comparison of weights in Section~\ref{sec:weights}, and the matrix of Sections~\ref{sec:matrix} and~\ref{sec:six}. The author directed the work. The author takes full responsibility for the mathematical claims, citations and any remaining errors.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{AGMOS17} A.~Asadpour, M.~X. Goemans, A.~M\k{a}dry, S.~Oveis Gharan and A.~Saberi, \emph{An $O(\log n/\log\log n)$-approximation algorithm for the asymmetric traveling salesman problem}, Oper. Res. \textbf{65} (2017), 1043--1061, \doi{10.1287/opre.2017.1603}.
+\bibitem{BW80} L.~Babai and M.~E. Watkins, \emph{Connectivity of infinite graphs having a transitive torsion group action}, Arch. Math. (Basel) \textbf{34} (1980), 90--96, \doi{10.1007/BF01224935}.
+\bibitem{BP93} R.~Burton and R.~Pemantle, \emph{Local characteristics, entropy and limit theorems for spanning trees and domino tilings via transfer-impedances}, Ann. Probab. \textbf{21} (1993), 1329--1371, \doi{10.1214/aop/1176989121}.
+\bibitem{Dem26} D.~Demin, \emph{The critical probability of high-degree transitive graphs}, preprint, 2026, \doi{10.5281/zenodo.25134688}.
+\bibitem{EH23} P.~Easo and T.~Hutchcroft, \emph{The critical percolation probability is local}, preprint, 2023, \arxiv{2310.10983}.
+\bibitem{Edm71} J.~Edmonds, \emph{Matroids and the greedy algorithm}, Math. Program. \textbf{1} (1971), 127--136, \doi{10.1007/BF01584082}.
+\bibitem{GL13} G.~R. Grimmett and Z.~Li, \emph{Counting self-avoiding walks}, preprint, 2013, \arxiv{1304.7216}.
+\bibitem{GL15} G.~R. Grimmett and Z.~Li, \emph{Bounds on connective constants of regular graphs}, Combinatorica \textbf{35} (2015), 279--294, \doi{10.1007/s00493-014-3044-0}; \arxiv{1210.6277}.
+\bibitem{GL19} G.~R. Grimmett and Z.~Li, \emph{Self-avoiding walks and connective constants}, in \emph{Sojourns in Probability Theory and Statistical Physics III}, Springer Proc. Math. Stat. \textbf{300}, Springer, Singapore, 2019, 215--241,
+\doi{10.1007/978-981-15-0302-3_8}; \arxiv{1704.05884}.
+\bibitem{GL20} G.~R. Grimmett and Z.~Li, \emph{Cubic graphs and the golden mean}, Discrete Math. \textbf{343} (2020), 111638, \doi{10.1016/j.disc.2019.111638}; \arxiv{1610.00107}.
+\bibitem{Ham57} J.~M. Hammersley, \emph{Percolation processes: II. The connective constant}, Proc. Cambridge Philos. Soc. \textbf{53} (1957), 642--645, \doi{10.1017/S0305004100032692}.
+\bibitem{HSS93} T.~Hara, G.~Slade and A.~D. Sokal, \emph{New lower bounds on the self-avoiding-walk connective constant}, J. Stat. Phys. \textbf{72} (1993), 479--517, \doi{10.1007/BF01048021}; erratum \textbf{78} (1995), 1187--1188, \doi{10.1007/BF02183717}.
+\bibitem{HST26} I.~Hartarsky, F.~Severo and A.~Teixeira, \emph{Weighted isoperimetry implies percolation}, preprint, 2026, \arxiv{2609.07768}.
+\bibitem{KKOZ22} A.~R. Karlin, N.~Klein, S.~Oveis Gharan and X.~Zhang, \emph{An improved approximation algorithm for the minimum $k$-edge connected multi-subgraph problem}, in \emph{Proceedings of the 54th Annual ACM SIGACT Symposium on Theory of Computing}, 2022, 1612--1620, \doi{10.1145/3519935.3520062}; \arxiv{2101.05921}.
+\bibitem{LP16} R.~Lyons and Y.~Peres, \emph{Probability on Trees and Networks}, Cambridge University Press, 2016, \doi{10.1017/9781316672815}.
+\bibitem{Mad71} W.~Mader, \emph{Minimale $n$-fach kantenzusammenh\"angende Graphen}, Math. Ann. \textbf{191} (1971), 21--28, \doi{10.1007/BF01433466}.
+\bibitem{MP17} G.~Markowsky and J.~L. Palacios, \emph{Sum rules for effective resistances in infinite graphs}, J. Stat. Mech. Theory Exp. (2017), 043403, \doi{10.1088/1742-5468/aa6503}; \arxiv{1602.06002}.
+\bibitem{Pei26} Y.~R. Pei, \emph{Trails with a loop in transitive graphs: an answer to a question of Grimmett}, preprint, 2026, \doi{10.5281/zenodo.24122177}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{Shm26} Y.~Shmalo, \emph{The connective constant of non-simple transitive graphs of degree five}, preprint, version 1.1, 2026, \doi{10.5281/zenodo.24441917}.
+\bibitem{MathBrain} Y.~Shmalo, \emph{Math Brain}, public software repository, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, preprint, 2026, \doi{10.5281/zenodo.24156239}.
+\bibitem{Shm26b} Y.~Shmalo, \emph{The minimum connective constant of an infinite cubic vertex-transitive graph}, preprint, 2026, \doi{10.5281/zenodo.25291267}.
+\bibitem{Sla95} G.~Slade, \emph{Bounds on the self-avoiding-walk connective constant}, J. Fourier Anal. Appl., Kahane special issue (1995), 525--533; reprinted by CRC Press, 2020, \doi{10.1201/9780429332838-32}.
+\bibitem{ST24} P.~Spanos and M.~Tointon, \emph{Spread-out percolation on transitive graphs of polynomial growth}, preprint, 2024, \arxiv{2404.17262}.
+\bibitem{TMC14} Y.~Tian, J.~Meng and X.~Chen, \emph{On restricted edge-connectivity of half-transitive multigraphs}, preprint, 2014, \arxiv{1401.3187}.
+\bibitem{Tut50} W.~T. Tutte, \emph{The factorization of locally finite graphs}, Canad. J. Math. \textbf{2} (1950), 44--49, \doi{10.4153/CJM-1950-005-2}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+{\small\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{7pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$G$, simple, multigraph & infinite connected locally finite graph without loops; multiple edges allowed only for a multigraph & \S\ref{sec:intro} & \hyperref[def:G]{p.~\pageref*{def:G}}\\[2pt]
+$c_n(G)$, $n$ & number of self-avoiding walks with $n$ steps that visit no vertex twice, from one vertex & \S\ref{sec:intro} & \hyperref[def:cn]{p.~\pageref*{def:cn}}\\[2pt]
+$\mu(G)$ & connective constant, the limit of $c_n(G)^{1/n}$ & \S\ref{sec:intro} & \hyperref[def:mu]{p.~\pageref*{def:mu}}\\[2pt]
+$\Delta$ & degree of the regular graph & \S\ref{sec:intro} & \hyperref[def:Delta]{p.~\pageref*{def:Delta}}\\[2pt]
+$B_\Delta$ & bridge graph, the path with multiplicities $1$ and $\Delta-1$ in turn & \S\ref{sec:intro} & \hyperref[def:bridge]{p.~\pageref*{def:bridge}}\\[2pt]
+$\mu_{\min}(\Delta)$ & infimum of $\mu(G)$ over the simple transitive graphs of degree $\Delta$ & \S\ref{sec:intro} & \hyperref[def:mumin]{p.~\pageref*{def:mumin}}\\[2pt]
+$\pd S$, leave & edges with exactly one end in the vertex set $S$ & \S\ref{sec:intro} & \hyperref[def:boundary]{p.~\pageref*{def:boundary}}\\[2pt]
+$\lambda(G)$ & least number of leaving edges over finite nonempty vertex sets & \S\ref{sec:intro} & \hyperref[def:boundary]{p.~\pageref*{def:boundary}}\\[2pt]
+$X$, $M$ & cubic graph and its perfect matching & \S\ref{sec:intro} & \hyperref[def:cubic]{p.~\pageref*{def:cubic}}\\[2pt]
+$m(w)$, $r$ & number of steps of the walk $w$ in $M$; weight parameter, the number of parallel edges & \S\ref{sec:intro} & \hyperref[def:cubic]{p.~\pageref*{def:cubic}}\\[2pt]
+$\theta_r$, $N$, $v_0$ & constants greater than $1$; number of steps and starting vertex of the walks on $X$ & \S\ref{sec:intro} & \hyperref[def:cubic]{p.~\pageref*{def:cubic}}\\[2pt]
+$\mathbb Z^d$, $d$ & hypercubic lattice and its dimension & \S\ref{sec:intro} & \hyperref[def:Zd]{p.~\pageref*{def:Zd}}\\[2pt]
+$p_c$, $p$, $C$ & critical probability of bond percolation; a smaller edge probability; universal constant in the conjecture & \S\ref{sec:intro} & \hyperref[def:pc]{p.~\pageref*{def:pc}}\\[2pt]
+$G_k$, $\Delta_k$ & sequence of simple transitive graphs and their degrees & \S\ref{sec:intro} & \hyperref[def:Gk]{p.~\pageref*{def:Gk}}\\[2pt]
+pair & the two ends of an edge of $M$ & \S\ref{sec:intro} & \hyperref[def:pair]{p.~\pageref*{def:pair}}\\[2pt]
+$M_2$, $|w|$ & second perfect matching, made of edges outside $M$; number of steps of $w$ & \S\ref{sec:intro} & \hyperref[def:Mtwo]{p.~\pageref*{def:Mtwo}}\\[2pt]
+$\PP$, $\gamma$ & probability; a self-avoiding walk, listed by its edges & \S\ref{sec:intro} & (\ref*{eq:intro}), \hyperref[eq:intro]{p.~\pageref*{eq:intro}}\\[2pt]
+$H$, $v$, $R$, $B$ & multigraph, its root vertex, a radius, and the ball of that radius & \S\ref{sec:tree} & \hyperref[def:wired]{p.~\pageref*{def:wired}}\\[2pt]
+$z$, $H_R$ & the single vertex replacing the outside of the ball, and the wired graph & \S\ref{sec:tree} & \hyperref[def:wired]{p.~\pageref*{def:wired}}\\[2pt]
+$\gamma\subseteq T$ & the random tree contains all edges of the walk & \S\ref{sec:tree} & \hyperref[def:path]{p.~\pageref*{def:path}}\\[2pt]
+$Q$, $\omega(e)$ & finite connected multigraph and the positive weight of an edge & \S\ref{sec:tree} & \hyperref[def:Q]{p.~\pageref*{def:Q}}\\[2pt]
+$T$, $\tau$, uniform & weighted spanning tree; a spanning tree; uniform when all weights are $1$ & \S\ref{sec:tree} & \hyperref[def:Q]{p.~\pageref*{def:Q}}\\[2pt]
+$\delta_x$, $b_e$ & point mass at a vertex; difference of the point masses at the ends of $e$ & \S\ref{sec:tree} & \hyperref[def:bL]{p.~\pageref*{def:bL}}\\[2pt]
+$L$, $\ip{\cdot}{\cdot}$ & weighted Laplacian with the vertex $z$ removed; standard inner product & \S\ref{sec:tree} & \hyperref[def:bL]{p.~\pageref*{def:bL}}\\[2pt]
+$K(e,f)$ & transfer current matrix of the finite graph $Q$ & \S\ref{sec:tree} & (\ref*{eq:K}), \hyperref[eq:K]{p.~\pageref*{eq:K}}\\[2pt]
+$U$ (columns) & matrix with columns $\sqrt{\omega(e)}\,b_e$ & \S\ref{sec:tree} & \hyperref[def:U]{p.~\pageref*{def:U}}\\[2pt]
+$E(S)$, $p(F)$, $V(Q)$ & edges with both ends in $S$; sum of $p$ over the set $F$; vertex set & \S\ref{sec:tree} & \hyperref[def:poly]{p.~\pageref*{def:poly}}\\[2pt]
+$\xi$, $f(\xi)$, $U_0$, $U_1$ & real function on edges; convex function minimised to find the weights; its flat subspace and the complement & \S\ref{sec:tree} & \hyperref[def:xi]{p.~\pageref*{def:xi}}\\[2pt]
+$p$ & nonnegative edge function with sum $2$ at every vertex & \S\ref{sec:tree} & \hyperref[def:pfun]{p.~\pageref*{def:pfun}}\\[2pt]
+$q(e)$ & the function $p$ adjusted on the edges ending at $z$ & \S\ref{sec:tree} & \hyperref[def:qe]{p.~\pageref*{def:qe}}\\[2pt]
+$S'$ & the part of the ball outside $S$ & \S\ref{sec:tree} & \hyperref[def:Sprime]{p.~\pageref*{def:Sprime}}\\[2pt]
+$\bar q$, $q_\eta$, $\eta$ & average of the tree indicator vectors; mixture of $q$ with it; mixing parameter & \S\ref{sec:tree} & \hyperref[def:qbar]{p.~\pageref*{def:qbar}}\\[2pt]
+$t$ (atoms) & the step weight $(\Delta-1)^{-1/2}$ & \S\ref{sec:atoms} & \hyperref[def:tatoms]{p.~\pageref*{def:tatoms}}\\[2pt]
+atom $A$, $a$ & smallest finite set with $\lambda(G)$ leaving edges, and its number of vertices & \S\ref{sec:atoms} & \hyperref[def:atom]{p.~\pageref*{def:atom}}\\[2pt]
+$h$, type $(a,h)$, $G[A]$ & leaving edges at each vertex of an atom; type of the atoms; graph on the atom & \S\ref{sec:atoms} & \hyperref[def:atom]{p.~\pageref*{def:atom}}\\[2pt]
+$u$, $v$, $P_{uv}$ & two vertices of an atom and the weighted sum over walks between them inside it & \S\ref{sec:atoms} & \hyperref[def:exit]{p.~\pageref*{def:exit}}\\[2pt]
+$W(b)$, $\psi$ & least sum of $b+1$ exit weights; largest convex function below $\log W$ & \S\ref{sec:atoms} & \hyperref[def:exit]{p.~\pageref*{def:exit}}\\[2pt]
+$z_N$ (lemma), $\kappa$, $C$, $\ell$ & submultiplicative sequence and the constants of the growth lemma & \S\ref{sec:atoms} & \hyperref[def:growth]{p.~\pageref*{def:growth}}\\[2pt]
+$\zeta$, $C_\varepsilon$ & growth rate of the sequence and the constant in its upper bound & \S\ref{sec:atoms} & \hyperref[def:zeta]{p.~\pageref*{def:zeta}}\\[2pt]
+$\psi_0$, $Z_{2n}$ & value of $\psi$ at the middle point; weighted sum of walks crossing $2n$ edges between atoms & \S\ref{sec:atoms} & \hyperref[def:psizero]{p.~\pageref*{def:psizero}}\\[2pt]
+$m_{uv}$ & number of edges between the vertices $u$ and $v$ & \S\ref{sec:atoms} & \hyperref[def:muv]{p.~\pageref*{def:muv}}\\[2pt]
+$x$, $y$ (atoms) & rational numbers with $tP_{uv}=x+y\sqrt{\Delta-1}$ & \S\ref{sec:atoms} & \hyperref[def:xy]{p.~\pageref*{def:xy}}\\[2pt]
+$F$ (graph) & the $2$-regular graph of the edges that leave atoms & \S\ref{sec:atoms} & \hyperref[def:Fgraph]{p.~\pageref*{def:Fgraph}}\\[2pt]
+inner, outer, $x'$ & edge in $M$; edge not in $M$; other end of the inner edge at $x$ & \S\ref{sec:contract} & \hyperref[def:contract]{p.~\pageref*{def:contract}}\\[2pt]
+$t$, $c$ & outer step weight $(r+1)^{-1/2}$ and crossing weight $r/(r+1)$ & \S\ref{sec:contract} & \hyperref[def:tc]{p.~\pageref*{def:tc}}\\[2pt]
+$\weight(w)$ & product of the step weights of a walk on $X$ & \S\ref{sec:contract} & \hyperref[def:weight]{p.~\pageref*{def:weight}}\\[2pt]
+$H$, $P_0$ (pairs) & the graph obtained by contracting the inner edges, and the pair containing $v_0$ & \S\ref{sec:contract} & \hyperref[def:Hcontr]{p.~\pageref*{def:Hcontr}}\\[2pt]
+$e_i$, $x_i$, $y_i$, $y_i'$ & edges of a walk on $H$ and the ends of each in $X$ & \S\ref{sec:contract} & \hyperref[def:straight]{p.~\pageref*{def:straight}}\\[2pt]
+straight, crossing & continuing at the same vertex of a pair, or passing through the inner edge & \S\ref{sec:contract} & \hyperref[def:straight]{p.~\pageref*{def:straight}}\\[2pt]
+$W(\gamma)$, $w_1,\dots,w_n$ & weight of the lifted walk and its factors & \S\ref{sec:contract} & (\ref*{eq:W}), \hyperref[eq:W]{p.~\pageref*{eq:W}}\\[2pt]
+$z_N$ (walks) & total weight of the walks with $N$ steps on $X$ from $v_0$ & \S\ref{sec:contract} & \hyperref[def:zN]{p.~\pageref*{def:zN}}\\[2pt]
+$C$ (set) & finite vertex set with one leaving edge & \S\ref{sec:contract} & \hyperref[def:Cset]{p.~\pageref*{def:Cset}}\\[2pt]
+heavy, light & outer edge in $M_2$; outer edge not in $M_2$ & \S\ref{sec:weights} & \hyperref[def:heavy]{p.~\pageref*{def:heavy}}\\[2pt]
+$i$, $j$ & numbers of heavy and light leaving edges & \S\ref{sec:weights} & \hyperref[def:ij]{p.~\pageref*{def:ij}}\\[2pt]
+$k$ (steps) & number of straight steps of the walk; $j$ also counts its light edges & \S\ref{sec:weights} & \hyperref[def:kk2]{p.~\pageref*{def:kk2}}\\[2pt]
+$X-v$, $Y$ (graph) & the cubic graph without one vertex; a graph in Tutte's theorem & \S\ref{sec:weights} & \hyperref[def:tutte]{p.~\pageref*{def:tutte}}\\[2pt]
+$M'$ & perfect matching of $X-v$ & \S\ref{sec:weights} & \hyperref[def:Mp]{p.~\pageref*{def:Mp}}\\[2pt]
+$D$, $k$ (components) & finite vertex set removed and the number of odd finite components left & \S\ref{sec:weights} & \hyperref[def:Dset]{p.~\pageref*{def:Dset}}\\[2pt]
+$\Gamma$, $H$, $P$, $Q$ (vertices) & transitive group of automorphisms; $4$-regular multigraph; ends of an edge & \S\ref{sec:wired} & \hyperref[def:Gamma]{p.~\pageref*{def:Gamma}}\\[2pt]
+$Lu$ & Laplacian of a function & \S\ref{sec:wired} & \hyperref[def:Gamma]{p.~\pageref*{def:Gamma}}\\[2pt]
+$b_e$, $-e$ & difference of the point masses; the edge with the other orientation & \S\ref{sec:wired} & \hyperref[def:be2]{p.~\pageref*{def:be2}}\\[2pt]
+$T_R$, $L_R$, $K_R$ & uniform spanning tree of $H_R$, restricted Laplacian and its transfer matrix & \S\ref{sec:wired} & \hyperref[def:TR]{p.~\pageref*{def:TR}}\\[2pt]
+$\varphi$ & function supported on the ball & \S\ref{sec:wired} & \hyperref[def:phi]{p.~\pageref*{def:phi}}\\[2pt]
+$K(e,f)$, $p_e$ & limit of the transfer matrices and its diagonal entry & \S\ref{sec:wired} & \hyperref[def:Klim]{p.~\pageref*{def:Klim}}\\[2pt]
+$g_\varepsilon$, $\varepsilon$ & resolvent entries of the Laplacian and the shift & \S\ref{sec:wired} & \hyperref[def:geps]{p.~\pageref*{def:geps}}\\[2pt]
+$\Pi(\gamma)$ & upper bound for the determinant, using consecutive edges & \S\ref{sec:wired} & (\ref*{eq:Pi}), \hyperref[eq:Pi]{p.~\pageref*{eq:Pi}}\\[2pt]
+$a_i$ (vectors) & vectors whose Gram matrix is $[K(e_i,e_j)]$ & \S\ref{sec:wired} & \hyperref[def:vec]{p.~\pageref*{def:vec}}\\[2pt]
+$q$, $\Lambda$, $C$ & H\"older exponent, the decay rate to be bounded, and a constant & \S\ref{sec:matrix} & \hyperref[def:holder]{p.~\pageref*{def:holder}}\\[2pt]
+$p_\alpha$, $p_\beta$ & the larger and smaller value of $p_e$ at a vertex of $X$ & \S\ref{sec:matrix} & \hyperref[def:palpha]{p.~\pageref*{def:palpha}}\\[2pt]
+$k_1$, $k_2$ & two of the values of $K$ at a pair & \S\ref{sec:matrix} & \hyperref[def:kk]{p.~\pageref*{def:kk}}\\[2pt]
+$K_\alpha$, $K_\beta$, $D_i$ & remaining values of $K$ at a pair, and the numbers $p_\alpha p_\beta-k_i^2$ & \S\ref{sec:matrix} & (\ref*{eq:Kab}), \hyperref[eq:Kab]{p.~\pageref*{eq:Kab}}\\[2pt]
+$\mathcal R$ & region of admissible triples $(p_\alpha,k_1,k_2)$ & \S\ref{sec:matrix} & \hyperref[def:region]{p.~\pageref*{def:region}}\\[2pt]
+$A_q$ & symmetric matrix of size two & \S\ref{sec:matrix} & \hyperref[def:Aqm]{p.~\pageref*{def:Aqm}}\\[2pt]
+$A_{\alpha\alpha}$, $A_{\alpha\beta}$, $A_{\beta\beta}$ & entries of that matrix & \S\ref{sec:matrix} & (\ref*{eq:A}), \hyperref[eq:A]{p.~\pageref*{eq:A}}\\[2pt]
+$\alpha_x$, $\beta_x$ & outer edges at $x$ with the larger and smaller probability & \S\ref{sec:matrix} & \hyperref[def:alphax]{p.~\pageref*{def:alphax}}\\[2pt]
+$e_1,\dots,e_4$ & the four outer edges of a pair when the probabilities are equal & \S\ref{sec:matrix} & \hyperref[def:efour]{p.~\pageref*{def:efour}}\\[2pt]
+$J$, $J_{ij}$, $U$ (diagonal) & transfer matrix of the continuations and the diagonal change of basis & \S\ref{sec:matrix} & \hyperref[def:J]{p.~\pageref*{def:J}}\\[2pt]
+$K_{ij}$ & the entry $K(e_i,e_j)$ & \S\ref{sec:matrix} & \hyperref[def:Kij]{p.~\pageref*{def:Kij}}\\[2pt]
+$\Lambda_0$ & bound on the largest eigenvalue in the computer lemma & \S\ref{sec:matrix} & \hyperref[def:Lzero]{p.~\pageref*{def:Lzero}}\\[2pt]
+$p_0$, $p_1$, $I_1$, $I_2$, $g$ & sides of one box of the subdivision, and the maximum of $p_\alpha p_\beta$ on it & \S\ref{sec:matrix} & \hyperref[def:box]{p.~\pageref*{def:box}}\\[2pt]
+$m_i$, $n_\alpha$, $n_\beta$ & lower bounds on a box for the squares of $k_i$, $K_\alpha$, $K_\beta$ & \S\ref{sec:matrix} & \hyperref[def:box]{p.~\pageref*{def:box}}\\[2pt]
+$\nu$, $s$ (box) & nonnegative constant and variable in the monotonicity step & \S\ref{sec:matrix} & \hyperref[def:nu]{p.~\pageref*{def:nu}}\\[2pt]
+$a_1$, $a_2$, $a_3$ & rational bounds for the matrix entries on a box & \S\ref{sec:matrix} & \hyperref[def:athree]{p.~\pageref*{def:athree}}\\[2pt]
+$y$, $y'$ & the pair reached by the edge $\alpha_x$ & \S\ref{sec:six} & \hyperref[def:yy]{p.~\pageref*{def:yy}}\\[2pt]
+block & $4$-cycle formed by two pairs joined by two parallel edges of $H$ & \S\ref{sec:blocks} & \hyperref[def:block]{p.~\pageref*{def:block}}\\[2pt]
+$H'$ & graph obtained by contracting each block & \S\ref{sec:blocks} & \hyperref[def:Hprime]{p.~\pageref*{def:Hprime}}\\[2pt]
+$(x,Y)$, $Z$, $\triangle$ & vertex of the lamplighter graph; finite set of integers; symmetric difference & \S\ref{sec:examples} & \hyperref[def:lamp]{p.~\pageref*{def:lamp}}\\[2pt]
+$\sigma$, $\rho_1$, $\rho_2$ & three involutions generating a group & \S\ref{sec:examples} & \hyperref[def:invol]{p.~\pageref*{def:invol}}\\[2pt]
+$s$ (open problems) & the number $\sqrt{\Delta-1}$ & \S\ref{sec:open} & \hyperref[def:sopen]{p.~\pageref*{def:sopen}}\\[2pt]
+$\nu$, $o(n)$ & best growth base for odd degree and a term of smaller order than $n$ & \S\ref{sec:open} & \hyperref[def:nuopen]{p.~\pageref*{def:nuopen}}\\[2pt]
+\end{longtable}}
+
+\end{document}
